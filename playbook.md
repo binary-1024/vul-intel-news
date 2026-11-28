@@ -30,7 +30,7 @@
 | @rapid7 | X 账号 | core | 2026-11-25 | 厂商安全团队/红队，评分 63.2，种子账号；本窗口有漏洞相关原创帖 |
 | @msftsecresponse | X 账号 | core | 2026-11-11 | 厂商安全团队/红队，评分 53.6，种子账号；本窗口有漏洞相关原创帖 |
 | @TheHackersNews | X 账号 | core | 2026-11-27 | 安全媒体，评分 75.1，种子账号；本窗口有漏洞相关原创帖 |
-| @BleepinComputer | X 账号 | core | 2026-11-28 | 安全媒体，评分 49.6，种子账号；本窗口有漏洞相关原创帖 |
+| @BleepinComputer | X 账号 | core | 2026-11-29 | 安全媒体，评分 49.6，种子账号；本窗口有漏洞相关原创帖 |
 | @SecurityWeek | X 账号 | core | 2026-11-27 | 安全媒体，评分 57.6，种子账号；本窗口有漏洞相关原创帖 |
 | @assetnote | X 账号 | core | 2026-11-24 | 厂商安全团队/红队，评分 47.9，种子账号；本窗口有漏洞相关原创帖 |
 | @0xor0ne | X 账号 | core | 2026-11-29 | 漏洞研究员，评分 84.8，种子账号；本窗口有漏洞相关原创帖 |
@@ -96,20 +96,21 @@
 | @praetorianlabs | X 账号 | trial | 2026-11-29 | Praetorian 研究团队，漏洞根因分析；搜索命中 1 帖、互动 8；尚未入榜 |
 | @CyberSparta | X 账号 | trial | 2026-11-29 | 网络安全新闻（AI/人工结合）；搜索命中 2 帖、互动 6；尚未入榜 |
 | @Sujeet | X 账号 | trial | 2026-11-29 | 前 CISO，解读 CISA KEV 更新；搜索命中 3 帖、互动 3；尚未入榜 |
+| CISA KEV JSON（https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json） | 权威数据源 | core | 2026-11-29 | 日报轮用 curl 拉取，核实 KEV 状态、补查漏发的紧急情报；2026-11-29 据此补发 Drupal CVE-2026-136716 |
 | 关键词检索（见 Queries） | 查询 | core | 2026-11-29 | 8 组语句，首轮合并 196 条去重帖 |
 
 ## Queries
 
 | 查询 | 上次收获（保留/扫描） |
 |---|---|
-| `("exploited in the wild" OR "actively exploited") -is:retweet lang:en` | 首轮初始化：按相关度取 25 条（接口单次上限），组名「在野利用」 |
-| `(0day OR "zero-day" OR "zero day") (CVE-2026 OR exploit OR vulnerability) -is:retweet lang:en` | 首轮初始化：按相关度取 25 条（接口单次上限），组名「0day/零日」 |
-| `(RCE OR "remote code execution") CVE-2026 -is:retweet lang:en` | 首轮初始化：按相关度取 25 条（接口单次上限），组名「RCE」 |
-| `(PoC OR "proof of concept" OR "proof-of-concept") (CVE-2026 OR exploit) -is:retweet lang:en` | 首轮初始化：按相关度取 25 条（接口单次上限），组名「PoC」 |
-| `(KEV OR "known exploited vulnerabilities") CVE-2026 -is:retweet lang:en` | 首轮初始化：按相关度取 25 条（接口单次上限），组名「CISA KEV」 |
-| `(0day OR 0-day OR n-day OR "privilege escalation" OR LPE) -is:retweet lang:en has:links` | 首轮初始化：按相关度取 25 条（接口单次上限），组名「0day/LPE/n-day」 |
-| `(漏洞 OR 0day OR 在野利用 OR 远程代码执行) (CVE OR PoC OR RCE) -is:retweet lang:zh` | 首轮初始化：按相关度取 25 条（接口单次上限），组名「中文漏洞」 |
-| `("vulnerability research" OR "I found" OR writeup OR "root cause") (CVE-2026 OR exploit OR RCE OR 0day) -is:retweet lang:en` | 首轮初始化：按相关度取 25 条（接口单次上限），组名「研究/根因」 |
+| `("exploited in the wild" OR "actively exploited") -is:retweet lang:en` | 2026-11-29 05:21：1/1 |
+| `(0day OR "zero-day" OR "zero day") (CVE-2026 OR exploit OR vulnerability) -is:retweet lang:en` | 2026-11-29 05:21：0/0 |
+| `(RCE OR "remote code execution") CVE-2026 -is:retweet lang:en` | 2026-11-29 05:21：2/3 |
+| `(PoC OR "proof of concept" OR "proof-of-concept") (CVE-2026 OR exploit) -is:retweet lang:en` | 2026-11-29 05:21：1/2 |
+| `(KEV OR "known exploited vulnerabilities") CVE-2026 -is:retweet lang:en` | 2026-11-29 05:21：2/3 |
+| `(0day OR 0-day OR n-day OR "privilege escalation" OR LPE) -"0-day streak" -is:retweet lang:en has:links` | 2026-11-29 05:21：1/48；05:50 加排除词，过滤「0-day streak」打卡垃圾帖 |
+| `(漏洞 OR 零日 OR 0day OR 在野利用 OR 提权 OR 远程代码执行) -is:retweet lang:zh` | 2026-11-29 05:50 改写（原版连续 4 轮零收获，去掉 CVE/PoC/RCE 限定以放宽） |
+| `(writeup OR "root cause" OR "exploit chain" OR "patch diff" OR "technical analysis") (CVE OR exploit OR RCE OR 0day) -is:retweet lang:en has:links` | 2026-11-29 05:50 改写（原版连续 4 轮零收获；去掉 CVE-2026 限定，要求带链接） |
 
 ## Severity rules
 
@@ -129,6 +130,9 @@
 - 2026-11-29：每小时只更新本地状态；日报和紧急情报再发布到 GitHub。没有新的紧急情报时不要打扰用户。
 - 2026-11-29：X 新闻摘要可能是自动生成的，引用时要注明，且不能单独作为紧急情报依据。
 
+- 2026-11-29：小时轮漏发了 Drupal CVE-2026-136716（11-27 入 KEV、CVSS 9.8）的紧急情报，因为 X 帖只当作普通条目入库。日报轮要拉 CISA KEV JSON，对照近 7 天新增条目和当日 intel 的 alerted 标记补查；若再次漏发，把这一条升为 Quality rubric。
+- 2026-11-29：「Finished all of today’s support! 0-day streak」之类打卡帖会命中 0day 查询，需在查询里排除。
+
 ## Open questions
 
 - Kevin 自己的补充账号名单尚未提供。
@@ -138,3 +142,8 @@
 ## Run log
 
 - 2026-11-29 01:20（UTC+8）：初始化。核实 61 个种子账号并完成首轮评分；8 组关键词搜索合并 196 条去重帖；写出首份日报 `reports/daily/2026-11-29.md`、排行榜 `rankings/latest.md` 与本 playbook。未发布紧急情报文件。前三名为 @CISACyber（94.8）、@0xor0ne（84.8）、@TheHackersNews（75.1）。
+- 2026-11-29 02:16（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 23 条；收获：账号组1 1/2，账号组3 1/5，在野利用 4/5，0day/零日 4/5，RCE 5/5，PoC 1/1，CISA KEV 3/6，0day/LPE/n-day 3/38，中文漏洞 1/1；紧急情报：无。
+- 2026-11-29 03:12（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 10 条；收获：账号组3 1/4，0day/零日 3/4，PoC 2/2，CISA KEV 3/4，0day/LPE/n-day 1/32；紧急情报：无。
+- 2026-11-29 04:19（UTC+8）：小时轮（脚本）。13 次 X 调用，新增保留 3 条；收获：账号组3 1/2，CISA KEV 1/1，0day/LPE/n-day 1/18；紧急情报：无。
+- 2026-11-29 05:21（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 9 条；收获：账号组1 1/1，账号组3 1/1，在野利用 1/1，RCE 2/3，PoC 1/2，CISA KEV 2/3，0day/LPE/n-day 1/48；紧急情报：无。
+- 2026-11-29 05:50（UTC+8）：日报轮。62 次 X 调用（1 次资料 + 61 条时间线）重新评分，前 5 不变，@HuntressLabs 11→7、@chompie1337 38→15；补发紧急情报 Drupal CVE-2026-136716（KEV 已核实）；新增 CISA KEV JSON 为 core 来源；改写 2 组零收获查询、给 1 组查询加排除词；无新账号入榜。
