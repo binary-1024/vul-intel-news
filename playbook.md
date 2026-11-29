@@ -14,6 +14,7 @@
 5. 新候选账号必须先核实确实存在、并且反复发布漏洞相关内容，才能从 trial 升到 watch 或写入 `accounts.json`。
 6. 用户钉住的来源、规则和 Mission 不得自动删除；结构性大改只作为建议提出。
 7. 文件保持精简：优先替换过时内容，而不是一味加长。Run log 保留约 24 条近期记录。
+8. 日报轮必须逐条核对：近 7 天 KEV 新增，以及过去 24 小时「CVSS≥9 且已有在野利用或 KEV」的条目，凡满足 Severity rules 而未打 alerted 标记的，都要补发紧急情报（11-29 漏发 Drupal，11-30 又漏发 WP Rocket 和 Juniper，问题反复出现，故写入本条）。
 
 ## Sources
 
@@ -29,7 +30,7 @@
 | @cyb3rops | X 账号 | core | 2026-11-20 | 威胁情报/在野利用，评分 60.5，种子账号；本窗口有漏洞相关原创帖 |
 | @rapid7 | X 账号 | core | 2026-11-25 | 厂商安全团队/红队，评分 63.2，种子账号；本窗口有漏洞相关原创帖 |
 | @msftsecresponse | X 账号 | core | 2026-11-11 | 厂商安全团队/红队，评分 53.6，种子账号；本窗口有漏洞相关原创帖 |
-| @TheHackersNews | X 账号 | core | 2026-11-27 | 安全媒体，评分 75.1，种子账号；本窗口有漏洞相关原创帖 |
+| @TheHackersNews | X 账号 | core | 2026-11-29 | 安全媒体，评分 75.1，种子账号；本窗口有漏洞相关原创帖 |
 | @BleepinComputer | X 账号 | core | 2026-11-29 | 安全媒体，评分 49.6，种子账号；本窗口有漏洞相关原创帖 |
 | @SecurityWeek | X 账号 | core | 2026-11-27 | 安全媒体，评分 57.6，种子账号；本窗口有漏洞相关原创帖 |
 | @assetnote | X 账号 | core | 2026-11-24 | 厂商安全团队/红队，评分 47.9，种子账号；本窗口有漏洞相关原创帖 |
@@ -82,7 +83,7 @@
 | @frycos | X 账号 | watch | — | 漏洞研究员，评分 13.8，种子账号；最近原创帖 2026-11-22，未命中漏洞关键词 |
 | @certcc | X 账号 | watch | — | 威胁情报/在野利用，评分 13.7，种子账号；取样窗口内无原创帖 |
 | @inthewildio | X 账号 | watch | — | CVE/漏洞情报机器人，评分 11.2，种子账号；取样窗口内无原创帖 |
-| @DarkWebInformer | X 账号 | trial | 2026-11-29 | 暗网与威胁行为者动态、突发漏洞快讯；搜索命中 2 帖、互动 514；尚未入榜 |
+| @DarkWebInformer | X 账号 | watch | 2026-11-30 | 暗网与威胁行为者动态、突发漏洞快讯；2026-11-30 日报轮自动入榜（两天累计 6 条保留，粉丝 27.7 万），评分 47.4 |
 | @GCSA_COM | X 账号 | trial | 2026-11-29 | GCSA（全球网络安全联盟）洞察，高互动的漏洞解读；搜索命中 2 帖、互动 438；尚未入榜 |
 | @ThreatWire_ | X 账号 | trial | 2026-11-29 | 突发安全新闻：CVE、0day、PoC 与 Web3 安全；搜索命中 2 帖、互动 74；尚未入榜 |
 | @Netlas_io | X 账号 | trial | 2026-11-29 | Netlas 互联网扫描平台，跟进高危漏洞与 0day；搜索命中 2 帖、互动 46；尚未入榜 |
@@ -92,25 +93,25 @@
 | @_CoreImpact | X 账号 | trial | 2026-11-29 | Core Impact 渗透测试软件，发布漏洞利用技术分析；搜索命中 1 帖、互动 14；尚未入榜 |
 | @CCBalert | X 账号 | trial | 2026-11-29 | 比利时网络安全中心（CCB）咨询页，播报严重漏洞与 KEV 更新；搜索命中 6 帖、互动 11；尚未入榜 |
 | @ido_cohen2 | X 账号 | trial | 2026-11-29 | DarkFeed 威胁情报平台，在野利用 CVE 通报；搜索命中 1 帖、互动 11；尚未入榜 |
-| @UpwindMDR | X 账号 | trial | 2026-11-29 | Upwind MDR 团队，发布严重 CVE 通报；搜索命中 4 帖、互动 9；尚未入榜 |
+| @UpwindMDR | X 账号 | watch | 2026-11-30 | Upwind MDR 团队，在野利用/严重 CVE 通报（VirtueMart、Cacti 4HTTP2ROOT）；2026-11-30 日报轮自动入榜，评分 66.8（第 6） |
 | @praetorianlabs | X 账号 | trial | 2026-11-29 | Praetorian 研究团队，漏洞根因分析；搜索命中 1 帖、互动 8；尚未入榜 |
 | @CyberSparta | X 账号 | trial | 2026-11-29 | 网络安全新闻（AI/人工结合）；搜索命中 2 帖、互动 6；尚未入榜 |
-| @Sujeet | X 账号 | trial | 2026-11-29 | 前 CISO，解读 CISA KEV 更新；搜索命中 3 帖、互动 3；尚未入榜 |
-| CISA KEV JSON（https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json） | 权威数据源 | core | 2026-11-29 | 日报轮用 curl 拉取，核实 KEV 状态、补查漏发的紧急情报；2026-11-29 据此补发 Drupal CVE-2026-136716 |
+| @Sujeet | X 账号 | trial | 2026-11-30 | 前 CISO，解读 CISA KEV 更新；搜索命中 3 帖、互动 3；尚未入榜 |
+| CISA KEV JSON（https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json） | 权威数据源 | core | 2026-11-30 | 日报轮用 curl 拉取，核实 KEV 状态、补查漏发的紧急情报；2026-11-29 据此补发 Drupal CVE-2026-136716 |
 | 关键词检索（见 Queries） | 查询 | core | 2026-11-29 | 8 组语句，首轮合并 196 条去重帖 |
 
 ## Queries
 
 | 查询 | 上次收获（保留/扫描） |
 |---|---|
-| `("exploited in the wild" OR "actively exploited") -is:retweet lang:en` | 2026-11-29 05:21：1/1 |
-| `(0day OR "zero-day" OR "zero day") (CVE-2026 OR exploit OR vulnerability) -is:retweet lang:en` | 2026-11-29 05:21：0/0 |
-| `(RCE OR "remote code execution") CVE-2026 -is:retweet lang:en` | 2026-11-29 05:21：2/3 |
-| `(PoC OR "proof of concept" OR "proof-of-concept") (CVE-2026 OR exploit) -is:retweet lang:en` | 2026-11-29 05:21：1/2 |
-| `(KEV OR "known exploited vulnerabilities") CVE-2026 -is:retweet lang:en` | 2026-11-29 05:21：2/3 |
-| `(0day OR 0-day OR n-day OR "privilege escalation" OR LPE) -"0-day streak" -is:retweet lang:en has:links` | 2026-11-29 05:21：1/48；05:50 加排除词，过滤「0-day streak」打卡垃圾帖 |
-| `(漏洞 OR 零日 OR 0day OR 在野利用 OR 提权 OR 远程代码执行) -is:retweet lang:zh` | 2026-11-29 05:50 改写（原版连续 4 轮零收获，去掉 CVE/PoC/RCE 限定以放宽） |
-| `(writeup OR "root cause" OR "exploit chain" OR "patch diff" OR "technical analysis") (CVE OR exploit OR RCE OR 0day) -is:retweet lang:en has:links` | 2026-11-29 05:50 改写（原版连续 4 轮零收获；去掉 CVE-2026 限定，要求带链接） |
+| `("exploited in the wild" OR "actively exploited") -is:retweet -from:grok lang:en` | 2026-11-30 日报轮：追加 -from:grok 排除自动回复噪声 |
+| `(0day OR "zero-day" OR "zero day") (CVE-2026 OR exploit OR vulnerability) -is:retweet -from:grok lang:en` | 2026-11-30 日报轮：追加 -from:grok 排除自动回复噪声 |
+| `(RCE OR "remote code execution") CVE-2026 -is:retweet -from:grok lang:en` | 2026-11-30 日报轮：追加 -from:grok 排除自动回复噪声 |
+| `(PoC OR "proof of concept" OR "proof-of-concept") (CVE-2026 OR exploit) -is:retweet -from:grok lang:en` | 2026-11-30 日报轮：追加 -from:grok 排除自动回复噪声 |
+| `(KEV OR "known exploited vulnerabilities") CVE-2026 -is:retweet -from:grok lang:en` | 2026-11-30 日报轮：追加 -from:grok 排除自动回复噪声 |
+| `("privilege escalation" OR LPE OR "sandbox escape" OR "n-day") (CVE-2026 OR exploit OR PoC) -is:retweet -from:grok lang:en has:links` | 2026-11-30 日报轮：改写（旧语句连续≥3轮零收获） |
+| `(漏洞 OR 零日 OR 0day OR 在野利用 OR 提权 OR 远程代码执行) -is:retweet -from:grok lang:zh` | 2026-11-30 日报轮：追加 -from:grok 排除自动回复噪声 |
+| `(writeup OR "root cause" OR "exploit chain" OR "patch diff" OR "technical analysis") (CVE OR exploit OR RCE OR 0day) -is:retweet -from:grok lang:en has:links` | 2026-11-30 日报轮：追加 -from:grok 排除自动回复噪声 |
 
 ## Severity rules
 
@@ -133,6 +134,10 @@
 - 2026-11-29：小时轮漏发了 Drupal CVE-2026-136716（11-27 入 KEV、CVSS 9.8）的紧急情报，因为 X 帖只当作普通条目入库。日报轮要拉 CISA KEV JSON，对照近 7 天新增条目和当日 intel 的 alerted 标记补查；若再次漏发，把这一条升为 Quality rubric。
 - 2026-11-29：「Finished all of today’s support! 0-day streak」之类打卡帖会命中 0day 查询，需在查询里排除。
 
+- 2026-11-30：@grok 的自动回复在过去 24 小时占了 23 条保留条目，是最大的噪声来源，所有查询已追加 -from:grok。
+- 2026-11-30：小时轮自动生成的紧急情报里「影响产品与版本」常写成「未知（自动摘录）」，而来源帖其实带有版本号（如 Mitel 10.3.0.18）。小时脚本应从来源原文里抽取版本号和补丁号；日报轮人工补全。
+- 2026-11-30：「在野利用」判定只靠关键词，漏掉了「attacks are underway / under attack」这类说法（WP Rocket 因此没触发告警）。小时脚本的在野利用正则应加入 under (active )?attack、attacks? (are )?underway、exploited at scale。
+
 ## Open questions
 
 - Kevin 自己的补充账号名单尚未提供。
@@ -141,9 +146,27 @@
 
 ## Run log
 
-- 2026-11-29 01:20（UTC+8）：初始化。核实 61 个种子账号并完成首轮评分；8 组关键词搜索合并 196 条去重帖；写出首份日报 `reports/daily/2026-11-29.md`、排行榜 `rankings/latest.md` 与本 playbook。未发布紧急情报文件。前三名为 @CISACyber（94.8）、@0xor0ne（84.8）、@TheHackersNews（75.1）。
-- 2026-11-29 02:16（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 23 条；收获：账号组1 1/2，账号组3 1/5，在野利用 4/5，0day/零日 4/5，RCE 5/5，PoC 1/1，CISA KEV 3/6，0day/LPE/n-day 3/38，中文漏洞 1/1；紧急情报：无。
-- 2026-11-29 03:12（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 10 条；收获：账号组3 1/4，0day/零日 3/4，PoC 2/2，CISA KEV 3/4，0day/LPE/n-day 1/32；紧急情报：无。
-- 2026-11-29 04:19（UTC+8）：小时轮（脚本）。13 次 X 调用，新增保留 3 条；收获：账号组3 1/2，CISA KEV 1/1，0day/LPE/n-day 1/18；紧急情报：无。
-- 2026-11-29 05:21（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 9 条；收获：账号组1 1/1，账号组3 1/1，在野利用 1/1，RCE 2/3，PoC 1/2，CISA KEV 2/3，0day/LPE/n-day 1/48；紧急情报：无。
-- 2026-11-29 05:50（UTC+8）：日报轮。62 次 X 调用（1 次资料 + 61 条时间线）重新评分，前 5 不变，@HuntressLabs 11→7、@chompie1337 38→15；补发紧急情报 Drupal CVE-2026-136716（KEV 已核实）；新增 CISA KEV JSON 为 core 来源；改写 2 组零收获查询、给 1 组查询加排除词；无新账号入榜。
+- 2026-11-29 08:14（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 23 条；收获：在野利用 2/2，中文漏洞 21/32；紧急情报：无。
+- 2026-11-29 09:20（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 40 条；收获：在野利用 1/1，0day/零日 1/1，CISA KEV 1/2，中文漏洞 37/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 10:18（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 40 条；收获：在野利用 1/2，0day/零日 1/1，RCE 1/1，PoC 1/1，中文漏洞 36/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 11:12（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 38 条；收获：RCE 2/2，PoC 1/1，CISA KEV 1/1，中文漏洞 34/49；紧急情报：CVE-2026-120705、CVE-2026-129243。
+- 2026-11-29 12:17（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 38 条；收获：在野利用 3/3，0day/零日 1/1，RCE 2/2，中文漏洞 32/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 13:21（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 35 条；收获：在野利用 1/1，0day/零日 1/1，CISA KEV 1/2，中文漏洞 32/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 14:17（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 36 条；收获：CISA KEV 2/2，中文漏洞 34/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 15:13（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 36 条；收获：账号组4 1/7，0day/零日 1/1，RCE 2/2，CISA KEV 1/3，中文漏洞 31/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 16:21（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 38 条；收获：在野利用 1/2，0day/零日 1/1，中文漏洞 35/50，研究/根因 1/1；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 17:21（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 52 条；收获：账号组1 1/2，账号组3 1/2，在野利用 4/4，RCE 4/5，CISA KEV 1/2，0day/LPE/n-day 1/15，中文漏洞 40/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 18:13（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 42 条；收获：0day/零日 1/1，PoC 1/1，中文漏洞 40/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 19:15（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 42 条；收获：在野利用 3/3，0day/零日 1/1，RCE 1/2，PoC 1/1，0day/LPE/n-day 1/16，中文漏洞 35/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 20:12（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 45 条；收获：0day/零日 1/1，RCE 1/1，PoC 2/2，CISA KEV 1/1，中文漏洞 40/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 21:12（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 49 条；收获：账号组3 1/3，在野利用 6/6，RCE 4/5，CISA KEV 1/2，中文漏洞 37/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 21:14（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 3 条；收获：RCE 1/6，中文漏洞 2/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-29 22:21（UTC+8）：小时轮（脚本）。15 次 X 调用，新增保留 62 条；收获：账号组3 1/1，在野利用 4/5，0day/零日 1/3，RCE 3/5，PoC 2/5，CISA KEV 3/6，0day/LPE/n-day 3/31，中文漏洞 44/50，研究/根因 1/1；截断：中文漏洞；紧急情报：CVE-2026-133323。
+- 2026-11-29 23:18（UTC+8）：小时轮（脚本）。15 次 X 调用，新增保留 48 条；收获：在野利用 1/1，0day/零日 3/3，RCE 1/1，PoC 1/1，CISA KEV 1/3，0day/LPE/n-day 9/49，中文漏洞 32/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-30 00:20（UTC+8）：小时轮（脚本）。15 次 X 调用，新增保留 60 条；收获：账号组3 1/2，在野利用 4/6，RCE 3/5，PoC 3/4，CISA KEV 4/10，中文漏洞 45/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-30 01:16（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 54 条；收获：账号组4 1/3，在野利用 1/2，0day/零日 5/5，RCE 2/3，中文漏洞 45/50；截断：中文漏洞；紧急情报：无。
+- 2026-11-30 02:17（UTC+8）：小时轮（脚本）。15 次 X 调用，新增保留 44 条；收获：账号组3 2/5，在野利用 3/4，0day/零日 1/3，RCE 2/2，PoC 1/1，CISA KEV 1/3，0day/LPE/n-day 1/34，中文漏洞 33/37；紧急情报：无。
+- 2026-11-30 03:15（UTC+8）：小时轮（脚本）。15 次 X 调用，新增保留 36 条；收获：在野利用 3/3，0day/零日 1/3，RCE 2/3，中文漏洞 30/42；紧急情报：无。
+- 2026-11-30 04:13（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 34 条；收获：在野利用 3/3，0day/零日 1/1，CISA KEV 1/2，中文漏洞 28/41，研究/根因 1/1；紧急情报：无。
+- 2026-11-30 05:16（UTC+8）：小时轮（脚本）。14 次 X 调用，新增保留 26 条；收获：在野利用 3/3，0day/零日 1/1，RCE 2/2，PoC 1/1，CISA KEV 3/6，中文漏洞 15/27，研究/根因 1/1；紧急情报：无。
+- 2026-11-30 05:58（UTC+8）：日报轮。约 70 次 X 调用（资料 1 + 时间线 63 + 补充 3），重新评分 63 个账号；KEV 目录无新增（2026.11.27）；补发紧急情报 CVE-2026-125812（WP Rocket）、CVE-2026-103406（Juniper）；trial→watch 并入榜：@UpwindMDR、@DarkWebInformer；改写 0day/LPE/n-day 查询，全部查询加 -from:grok；新增 rubric 第 8 条。
