@@ -14,7 +14,7 @@
 5. 新候选账号必须先核实确实存在、并且反复发布漏洞相关内容，才能从 trial 升到 watch 或写入 `accounts.json`。
 6. 用户钉住的来源、规则和 Mission 不得自动删除；结构性大改只作为建议提出。
 7. 文件保持精简：优先替换过时内容，而不是一味加长。Run log 保留约 24 条近期记录。
-8. 日报轮必须逐条核对：近 7 天 KEV 新增，以及过去 24 小时「CVSS≥9 且已有在野利用或 KEV」的条目，凡满足 Severity rules 而未打 alerted 标记的，都要补发紧急情报（11-29 漏发 Drupal，11-30 又漏发 WP Rocket 和 Juniper，12-01 再补 3 条，问题反复出现，故写入本条；现由 `kev_check.py` 自动比对 KEV、`itw_check.py` 比对 KEV 之外「厂商/CERT 确认在野 + CVSS≥9」的条目，两者都为 OK 才算通过；12-02 又漏发未入 KEV 的 Movable Type，故加 itw_check）。
+8. 日报轮必须逐条核对：近 14 天 KEV 新增，以及过去 24 小时「CVSS≥9 且已有在野利用或 KEV」的条目，凡满足 Severity rules 而未打 alerted 标记的，都要补发紧急情报（11-29 漏发 Drupal，11-30 又漏发 WP Rocket 和 Juniper，12-01 再补 3 条，问题反复出现，故写入本条；现由 `kev_check.py` 自动比对 KEV、`itw_check.py` 比对 KEV 之外「厂商/CERT 确认在野 + CVSS≥9」的条目，两者都为 OK 才算通过；12-02 又漏发未入 KEV 的 Movable Type，故加 itw_check；12-03 又漏发 MONAI Label CVE-2026-133968，因 7 天窗口在 12-01 已把 11-23 入库的条目漏掉，故将 kev_check 窗口改为与小时轮一致的 14 天）。
 
 ## Sources
 
@@ -41,7 +41,7 @@
 | @Shadowserver | X 账号 | core | 2026-11-10 | 威胁情报/在野利用，评分 42.6，种子账号；本窗口有漏洞相关原创帖 |
 | @Mandiant | X 账号 | core | 2026-11-18 | 威胁情报/在野利用，评分 40.3，种子账号；本窗口有漏洞相关原创帖 |
 | @ExploitDB | X 账号 | core | 2026-11-11 | CVE/漏洞情报机器人，评分 40.2，种子账号；本窗口有漏洞相关原创帖 |
-| @metasploit | X 账号 | core | 2026-11-19 | 厂商安全团队/红队，评分 35.5，种子账号；本窗口有漏洞相关原创帖 |
+| @metasploit | X 账号 | core | 2026-12-03 | 厂商安全团队/红队，评分 35.5，种子账号；本窗口有漏洞相关原创帖 |
 | @alisaesage | X 账号 | watch | 2026-11-12 | 漏洞研究员，评分 58.6，种子账号；本窗口有漏洞相关原创帖 |
 | @albinowax | X 账号 | watch | 2026-11-02 | 漏洞研究员，评分 19.1，种子账号；本窗口有漏洞相关原创帖 |
 | @zeroSteiner | X 账号 | watch | 2026-12-01 | 漏洞研究员，评分 53.6，种子账号；本窗口有漏洞相关原创帖 |
@@ -101,21 +101,21 @@
 | @ptdbugs | X 账号 | watch | 2026-12-03 | 漏洞库账号，播报新出现 PoC/exploit 的 CVE；2026-12-01 日报轮自动入榜（24h 内 10 条保留），评分 73.3（第 5） |
 | @ndayland | X 账号 | watch | 2026-12-03 | 漏洞时间线追踪（披露→PoC→在野→KEV），12-01 至 12-03 共 26 条保留，粉丝仅 46；12-03 日报轮核实存在后自动入榜（source=auto），评分 55.3 |
 | @EnclaveRadar | X 账号 | watch | 2026-12-03 | Enclave 自动化高危 CVE/exploit 核实（常指出 PoC 与描述不符），12-01 至 12-03 共 117 条保留；12-03 日报轮核实存在后自动入榜（source=auto），评分 51.2 |
-| CISA KEV JSON（https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json） | 权威数据源 | core | 2026-12-01 | 日报轮先跑 kev_check.py（KEV 近 7 天 × NVD CVSS × 已发告警），人工判定不发的记入 kev_reviewed.json；2026-12-01 据此补发 Drupal CVE-2026-132165、Xen Orchestra CVE-2026-133469、AntiCsrf CVE-2026-131914 |
+| CISA KEV JSON（https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json） | 权威数据源 | core | 2026-12-01 | 日报轮先跑 kev_check.py（KEV 近 14 天 × NVD CVSS × 已发告警），人工判定不发的记入 kev_reviewed.json；2026-12-01 据此补发 Drupal CVE-2026-132165、Xen Orchestra CVE-2026-133469、AntiCsrf CVE-2026-131914 |
 | 关键词检索（见 Queries） | 查询 | core | 2026-11-29 | 8 组语句，首轮合并 196 条去重帖 |
 
 ## Queries
 
 | 查询 | 上次收获（保留/扫描） |
 |---|---|
-| `("exploited in the wild" OR "actively exploited") -is:retweet -from:grok lang:en` | 2026-12-03 18:21：2/2 |
-| `(0day OR "zero-day" OR "zero day") (CVE-2026 OR exploit OR vulnerability) -is:retweet -from:grok lang:en` | 2026-12-03 18:21：0/0 |
-| `(RCE OR "remote code execution") CVE-2026 -is:retweet -from:grok lang:en` | 2026-12-03 18:21：7/9 |
-| `(PoC OR "proof of concept" OR "proof-of-concept") (CVE-2026 OR exploit) -is:retweet -from:grok lang:en` | 2026-12-03 18:21：5/9 |
-| `(KEV OR "known exploited vulnerabilities") CVE-2026 -is:retweet -from:grok lang:en` | 2026-12-03 18:21：1/2 |
-| `("privilege escalation" OR LPE OR "sandbox escape" OR "kernel exploit") CVE-2026 -is:retweet -from:grok lang:en` | 2026-12-03 18:21：1/2 |
-| `(漏洞 OR 零日 OR 0day OR 在野利用 OR 提权 OR 远程代码执行) -is:retweet -from:grok lang:zh` | 2026-12-03 18:21：2/25 |
-| `(writeup OR "root cause" OR "deep dive" OR "exploit chain" OR "patch diff") (CVE-2026 OR 0day OR exploit) -is:retweet -from:grok lang:en` | 2026-12-03 18:21：1/1 |
+| `("exploited in the wild" OR "actively exploited") -is:retweet -from:grok lang:en` | 2026-12-03 15:19：2/5 |
+| `(0day OR "zero-day" OR "zero day") (CVE-2026 OR exploit OR vulnerability) -is:retweet -from:grok lang:en` | 2026-12-03 15:19：1/8 |
+| `(RCE OR "remote code execution") CVE-2026 -is:retweet -from:grok lang:en` | 2026-12-03 15:19：3/8 |
+| `(PoC OR "proof of concept" OR "proof-of-concept") (CVE-2026 OR exploit) -is:retweet -from:grok lang:en` | 2026-12-03 15:19：6/9 |
+| `(KEV OR "known exploited vulnerabilities") CVE-2026 -is:retweet -from:grok lang:en` | 2026-12-03 15:19：4/5 |
+| `("privilege escalation" OR LPE OR "sandbox escape" OR "kernel exploit") CVE-2026 -is:retweet -from:grok lang:en` | 2026-12-03 15:19：0/0；连续≥3轮零收获，待改写 |
+| `(漏洞 OR 零日 OR 0day OR 在野利用 OR 提权 OR 远程代码执行) -is:retweet -from:grok lang:zh` | 2026-12-03 15:19：1/25 |
+| `(writeup OR "root cause" OR "deep dive" OR "exploit chain" OR "patch diff") (CVE-2026 OR 0day OR exploit) -is:retweet -from:grok lang:en` | 2026-12-03 15:19：2/6 |
 
 ## Severity rules
 
@@ -128,6 +128,7 @@
 - X 帖或自动生成的新闻摘要不能单独作为紧急情报依据，必须有第二来源。
 
 ## Lessons
+- 2026-12-03：小时轮迟至 23:19 才交出 MONAI Label CVE-2026-133968（厂商公告 11-18、NVD 11-20 公布、11-23 入 KEV；NVD 写明自 9 月起已在野利用）。该 CVE 自 11-30 起就出现在 intel 中，但 12-01 至 12-03 日报都未收录：当时 `kev_check.py` 只看近 7 天 KEV，到 12-01 早报时 dateAdded（11-23）已满 8 天，被窗口漏掉。补发时仍在「NVD published 未满 14 天、且未在近 3 天日报或已发告警中出现」的规则内。另外，脚本生成的告警把利用状态写成「在野利用报道：无」，与 NVD 描述原文（exploited in the wild starting in September 2026）矛盾，版本字段也被截成「before 0.」。核对时必须以 NVD/KEV/厂商公告原文为准，版本须写完整（0.8.6 之前），不能沿用脚本对 X 帖或截断字段的摘录。已将 `kev_check.py` 默认窗口改为 14 天，与小时轮规则对齐。
 - 2026-12-03：小时轮把 CVE-2026-60051、CVE-2026-88253 当成「公开 PoC」告警，依据是 @cveprofessor 每条都带的「AI Analysis, PoC & Fix」链接，已撤回。判定公开 PoC 时，这类固定话术和指向 cveprofessor.com 的链接一律不算。同一 CVE 若另有来源写 no PoC yet / 暂无 PoC，以否定为准。
 - 2026-12-03：小时轮把 VMware vCenter CVE-2026-123903（11-24 公告、同日已有公开 PoC）拖到 9 天后才报。公开 PoC 仓库一旦核实存在，即使讨论帖来得晚，只要未满 14 天且未在近 3 天日报或已发告警中出现，应补发紧急情报。
 - 2026-12-03：小时轮把 Mitel MiCollab CVE-2026-133303 当新告警，但它在 11-29 Mitel CVE-2026-133323 告警正文里已作为同批（MISA-2026-0012）提及，属重复，已撤回。脚本去重须同时扫描 published/reports/alerts/*.md 全文中出现的 CVE，任一已发告警正文提到的 CVE 视为已覆盖。
@@ -176,12 +177,6 @@
 
 ## Run log
 
-- 2026-12-02 22:16（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 33 条；收获：账号组1 2/5，账号组2 1/7，账号组4 5/9，在野利用 3/3，0day/零日 2/2，RCE 9/10，PoC 4/7，提权/沙箱逃逸 3/5，中文漏洞 2/25，研究/根因 2/4；截断：中文漏洞；紧急情报：无。
-- 2026-12-02 22:17（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 1 条；收获：账号组1 0/5，账号组2 0/7，账号组4 0/9，在野利用 1/4，0day/零日 0/2，RCE 0/11，PoC 0/7，CISA KEV 0/1，提权/沙箱逃逸 0/5，中文漏洞 0/25，研究/根因 0/4；截断：中文漏洞；紧急情报：无。
-- 2026-12-02 23:16（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 40 条；收获：账号组1 4/8，账号组2 0/6，账号组3 3/5，账号组4 7/9，在野利用 4/6，0day/零日 1/1，RCE 11/16，PoC 0/2，CISA KEV 5/7，提权/沙箱逃逸 2/2，中文漏洞 2/25，研究/根因 1/1；截断：中文漏洞；紧急情报：无。
-- 2026-12-03 00:18（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 41 条；收获：账号组1 4/6，账号组2 1/2，账号组3 1/12，账号组4 7/11，在野利用 3/4，0day/零日 1/1，RCE 16/17，PoC 0/3，CISA KEV 2/5，提权/沙箱逃逸 1/2，中文漏洞 4/25，研究/根因 1/2；截断：中文漏洞；紧急情报：无。
-- 2026-12-03 01:12（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 31 条；收获：账号组1 0/5，账号组2 1/9，账号组3 2/9，账号组4 4/4，在野利用 7/7，0day/零日 2/2，RCE 7/8，PoC 1/2，CISA KEV 2/6，提权/沙箱逃逸 1/1，中文漏洞 4/25；截断：中文漏洞；紧急情报：无。
-- 2026-12-03 02:13（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 36 条；收获：账号组1 5/8，账号组2 1/5，账号组3 2/12，账号组4 10/13，在野利用 2/4，0day/零日 3/3，RCE 5/9，PoC 1/4，CISA KEV 2/2，提权/沙箱逃逸 1/1，中文漏洞 2/25，研究/根因 2/3；截断：中文漏洞；紧急情报：无。
 - 2026-12-03 03:13（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 42 条；收获：账号组1 4/12，账号组2 0/1，账号组3 2/4，账号组4 14/25，在野利用 2/2，0day/零日 1/1，RCE 13/17，PoC 0/3，CISA KEV 2/2，提权/沙箱逃逸 1/3，中文漏洞 2/25，研究/根因 1/3；截断：账号组4、中文漏洞；紧急情报：无。
 - 2026-12-03 04:16（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 32 条；收获：账号组1 3/12，账号组2 0/9，账号组3 2/9，账号组4 13/25，在野利用 2/4，0day/零日 2/2，RCE 5/5，CISA KEV 0/2，中文漏洞 3/25，研究/根因 2/2；截断：账号组4、中文漏洞；紧急情报：无。
 - 2026-12-03 05:15（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 23 条；收获：账号组1 4/10，账号组2 0/5，账号组3 0/7，账号组4 7/7，在野利用 2/3，0day/零日 1/3，RCE 4/6，PoC 1/3，CISA KEV 1/3，提权/沙箱逃逸 0/1，中文漏洞 1/25，研究/根因 2/3；截断：中文漏洞；紧急情报：无。
@@ -200,3 +195,9 @@
 - 2026-12-03 16:18（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 0 条；收获：账号组1 0/5，账号组2 0/4，账号组4 0/6，在野利用 0/2，RCE 0/3，PoC 0/7，CISA KEV 0/4，提权/沙箱逃逸 0/1，中文漏洞 0/25，研究/根因 0/2；截断：中文漏洞；紧急情报：无。
 - 2026-12-03 17:17（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 23 条；收获：账号组1 0/4，账号组2 0/2，账号组4 8/11，在野利用 1/1，0day/零日 1/1，RCE 3/6，PoC 4/5，CISA KEV 3/4，提权/沙箱逃逸 0/1，中文漏洞 2/25，研究/根因 1/1；截断：中文漏洞；紧急情报：无。
 - 2026-12-03 18:21（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 30 条；收获：账号组1 1/3，账号组2 0/4，账号组4 10/13，在野利用 2/2，RCE 7/9，PoC 5/9，CISA KEV 1/2，提权/沙箱逃逸 1/2，中文漏洞 2/25，研究/根因 1/1；截断：中文漏洞；紧急情报：CVE-2026-123903、CVE-2026-60051、CVE-2026-88253。
+- 2026-12-03 19:17（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 16 条；收获：账号组1 1/3，账号组2 0/1，账号组3 0/0，账号组4 3/8，在野利用 2/2，0day/零日 2/2，RCE 2/4，PoC 4/7，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 1/25，研究/根因 1/2；截断：中文漏洞；紧急情报：无。
+- 2026-12-03 19:18（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 0 条；收获：账号组1 0/3，账号组2 0/1，账号组3 0/0，账号组4 0/8，在野利用 0/2，0day/零日 0/2，RCE 0/4，PoC 0/7，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/25，研究/根因 0/2；截断：中文漏洞；紧急情报：无。
+- 2026-12-03 20:13（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 7 条；收获：账号组1 0/4，账号组2 0/1，账号组3 0/0，账号组4 0/2，在野利用 0/1，0day/零日 0/0，RCE 3/3，PoC 1/3，CISA KEV 3/3，提权/沙箱逃逸 0/0，中文漏洞 0/25，研究/根因 0/1；截断：中文漏洞；紧急情报：无。
+- 2026-12-03 21:16（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 28 条；收获：账号组1 1/6，账号组2 0/3，账号组3 0/0，账号组4 9/12，在野利用 2/2，0day/零日 0/0，RCE 6/7，PoC 4/6，CISA KEV 2/6，提权/沙箱逃逸 0/2，中文漏洞 3/25，研究/根因 1/2；截断：中文漏洞；紧急情报：无。
+- 2026-12-03 22:21（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 41 条；收获：账号组1 7/12，账号组2 0/5，账号组3 0/0，账号组4 11/19，在野利用 3/3，0day/零日 7/7，RCE 8/9，PoC 4/7，CISA KEV 0/1，提权/沙箱逃逸 0/0，中文漏洞 0/25，研究/根因 1/2；截断：中文漏洞；紧急情报：无。
+- 2026-12-03 23:19（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 27 条；收获：账号组1 0/6，账号组2 1/2，账号组3 0/1，账号组4 7/10，在野利用 2/5，0day/零日 1/8，RCE 3/8，PoC 6/9，CISA KEV 4/5，提权/沙箱逃逸 0/0，中文漏洞 1/25，研究/根因 2/6；截断：中文漏洞；紧急情报：CVE-2026-133968。
