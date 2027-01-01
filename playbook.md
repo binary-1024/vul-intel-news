@@ -18,126 +18,129 @@
 9. 告警以告警文件为准：只有 reports/alerts 下的告警文件写入并发出后，才能给 intel 打 alerted；日报轮核对 KEV 与在野条目时，比对告警文件而不只看 alerted 标记（12-10 Fortinet、12-12 Vite 两次出现「已打 alerted、但告警晚发数小时」，故写入本条）。
 10. 日报轮抓时间线必须按 README 窗口（高频账号 7 天，其余 30 天，未取满 25 条按 30 天补抓），评分前比较空时间线账号数与上一轮，若多出 10 个以上视为抓取失败、先补抓再评分（12-29、12-31 两次只按 7 天抓取导致榜单失真，故写入本条）。
 
+11. 判断 CVSS 时，不得把「CVSS 3.1」「CVSS 4.0」中的版本号当作分数；遇到单个来源声称在野利用、或 intel 中 CVSS 缺失/异常的条目，日报轮以 CVE.org、NVD 或厂商公告复核（2027-01-02 Meteor CVE-2026-162163 因入库 CVSS 被记为 4 而漏发，同窗口另有多条同类解析错误）。
+
 ## Sources
 
 级别说明：`core` 每小时必查；`watch` 每小时或按额度轮询；`trial` 为关键词搜索新发现、尚未入榜的候选；连续约 2 周无产出可降级，非钉住的 trial 约 4 周无产出可剔除。`pinned` 仅在用户明确要求后使用。
 
 | 来源 | 类型 | 级别 | 上次有用日期 | 备注 |
 |---|---|---|---|---|
-| @CISACyber | X 账号 | core | 2027-01-01 | 威胁情报/在野利用，评分 94.8，种子账号；本窗口有漏洞相关内容 |
-| @CVEnew | X 账号 | core | 2026-12-31 | CVE/漏洞情报机器人，评分 59.8，种子账号；本窗口有漏洞相关内容 |
-| @ProjectZeroBugs | X 账号 | watch | 2026-12-11 | CVE/漏洞情报机器人，评分 40.2，种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
-| @thezdi | X 账号 | watch | 2026-12-11 | CVE/漏洞情报机器人，评分 45.1，种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
-| @GreyNoiseIO | X 账号 | core | 2026-12-18 | 威胁情报/在野利用，评分 44.2，种子账号；本窗口无漏洞相关内容 |
-| @cyb3rops | X 账号 | core | 2026-12-30 | 威胁情报/在野利用，评分 57.0，种子账号；本窗口有漏洞相关内容 |
-| @rapid7 | X 账号 | core | 2026-12-17 | 厂商安全团队/红队，评分 42.2，种子账号；本窗口无漏洞相关内容 |
-| @msftsecresponse | X 账号 | watch | 2026-12-13 | 厂商安全团队/红队，评分 74.1，种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
-| @TheHackersNews | X 账号 | core | 2027-01-01 | 安全媒体，评分 93.0，种子账号；本窗口有漏洞相关内容 |
-| @BleepinComputer | X 账号 | core | 2026-12-30 | 安全媒体，评分 57.5，种子账号；本窗口有漏洞相关内容 |
-| @SecurityWeek | X 账号 | core | 2026-12-31 | 安全媒体，评分 64.0，种子账号；本窗口有漏洞相关内容 |
-| @assetnote | X 账号 | watch | 2026-11-24 | 厂商安全团队/红队，评分 15.6，种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
-| @0xor0ne | X 账号 | core | 2027-01-01 | 漏洞研究员，评分 83.5，种子账号；本窗口有漏洞相关内容 |
-| @Unit42_Intel | X 账号 | core | 2026-12-23 | 威胁情报/在野利用，评分 51.9，种子账号；本窗口无漏洞相关内容 |
-| @TalosSecurity | X 账号 | watch | 2026-11-19 | 威胁情报/在野利用，评分 18.1，种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
-| @HuntressLabs | X 账号 | core | 2026-12-29 | 威胁情报/在野利用，评分 70.9，种子账号；本窗口无漏洞相关内容 |
-| @Shadowserver | X 账号 | core | 2026-12-23 | 威胁情报/在野利用，评分 63.9，种子账号；本窗口无漏洞相关内容 |
-| @Mandiant | X 账号 | watch | 2026-12-11 | 威胁情报/在野利用，评分 43.3，种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
-| @ExploitDB | X 账号 | watch | 2026-11-11 | CVE/漏洞情报机器人，评分 20.6，种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
-| @metasploit | X 账号 | watch | 2026-12-03 | 厂商安全团队/红队，评分 36.6，种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
-| @alisaesage | X 账号 | watch | 2026-12-31 | 漏洞研究员，评分 35.4，种子账号；本窗口无漏洞相关内容 |
-| @albinowax | X 账号 | watch | 2026-11-02 | 漏洞研究员，评分 19.1，种子账号；本窗口无漏洞相关内容 |
-| @zeroSteiner | X 账号 | watch | 2026-12-29 | 漏洞研究员，评分 44.4，种子账号；本窗口无漏洞相关内容 |
-| @Synacktiv | X 账号 | watch | 2026-12-17 | 厂商安全团队/红队，评分 43.7，种子账号；本窗口无漏洞相关内容 |
-| @stephenfewer | X 账号 | watch | 2026-11-18 | 漏洞研究员，评分 15.5，种子账号；本窗口无漏洞相关内容 |
-| @Dinosn | X 账号 | watch | 2027-01-01 | CVE/漏洞情报机器人，评分 55.5，种子账号；本窗口有漏洞相关内容 |
-| @ptswarm | X 账号 | watch | 2026-11-30 | 厂商安全团队/红队，评分 16.5，种子账号；本窗口无漏洞相关内容 |
-| @0patch | X 账号 | watch | 2026-12-13 | 厂商安全团队/红队，评分 47.9，种子账号；本窗口无漏洞相关内容 |
-| @pdiscoveryio | X 账号 | watch | 2027-01-01 | 厂商安全团队/红队，评分 41.2，种子账号；本窗口无漏洞相关内容 |
-| @SinSinology | X 账号 | watch | 2026-11-18 | 漏洞研究员，评分 15.9，种子账号；本窗口无漏洞相关内容 |
-| @vxunderground | X 账号 | watch | 2026-12-31 | CVE/漏洞情报机器人，评分 60.1，种子账号；最近原创帖 2026-11-28，未命中漏洞关键词 |
-| @msftsecurity | X 账号 | watch | 2027-01-01 | 厂商安全团队/红队，评分 41.2，种子账号；最近原创帖 2026-11-24，未命中漏洞关键词 |
-| @briankrebs | X 账号 | watch | — | 安全媒体，评分 21.3，种子账号；取样窗口内无原创帖 |
-| @NahamSec | X 账号 | watch | 2026-12-22 | 漏洞赏金/Web安全，评分 59.7，种子账号；最近原创帖 2026-11-25，未命中漏洞关键词 |
-| @binitamshah | X 账号 | watch | — | CVE/漏洞情报机器人，评分 19.9，种子账号；取样窗口内无原创帖 |
-| @taviso | X 账号 | watch | — | 漏洞研究员，评分 19.7，种子账号；取样窗口内无原创帖 |
-| @hackerfantastic | X 账号 | watch | 2026-12-29 | 漏洞研究员，评分 19.5，种子账号；最近原创帖 2026-11-28，未命中漏洞关键词 |
-| @chompie1337 | X 账号 | watch | 2026-12-05 | 漏洞研究员，评分 19.2，种子账号；取样窗口内无原创帖 |
-| @orange_8361 | X 账号 | watch | — | 漏洞研究员，评分 18.6，种子账号；取样窗口内无原创帖 |
-| @bad_packets | X 账号 | watch | — | 威胁情报/在野利用，评分 18.2，种子账号；取样窗口内无原创帖 |
-| @tiraniddo | X 账号 | watch | — | 漏洞研究员，评分 18.1，种子账号；取样窗口内无原创帖 |
-| @Rhynorater | X 账号 | watch | 2026-12-17 | 漏洞赏金/Web安全，评分 41.7，种子账号；最近原创帖 2026-11-23，未命中漏洞关键词 |
-| @j00ru | X 账号 | watch | — | 漏洞研究员，评分 17.6，种子账号；取样窗口内无原创帖 |
-| @ESETresearch | X 账号 | watch | 2026-12-17 | 威胁情报/在野利用，评分 59.2，种子账号；最近原创帖 2026-11-24，未命中漏洞关键词 |
-| @yarden_shafir | X 账号 | watch | 2026-12-04 | 漏洞研究员，评分 17.1，种子账号；最近原创帖 2026-11-21，未命中漏洞关键词 |
-| @GHSecurityLab | X 账号 | watch | — | 厂商安全团队/红队，评分 17.1，种子账号；取样窗口内无原创帖 |
-| @x86matthew | X 账号 | watch | — | 漏洞研究员，评分 16.8，种子账号；取样窗口内无原创帖 |
-| @gamozolabs | X 账号 | watch | — | 漏洞研究员，评分 16.8，种子账号；取样窗口内无原创帖 |
-| @h0mbre_ | X 账号 | watch | — | 漏洞研究员，评分 16.3，种子账号；最近原创帖 2026-11-25，未命中漏洞关键词 |
-| @RedDrip7 | X 账号 | watch | — | 威胁情报/在野利用，评分 16.3，种子账号；最近原创帖 2026-10-30，未命中漏洞关键词 |
-| @alexjplaskett | X 账号 | watch | 2026-12-07 | 漏洞研究员，评分 46.3，种子账号；取样窗口内无原创帖 |
-| @pwntester | X 账号 | watch | — | 漏洞研究员，评分 15.9，种子账号；取样窗口内无原创帖 |
-| @Horizon3Attack | X 账号 | watch | — | 厂商安全团队/红队，评分 15.9，种子账号；取样窗口内无原创帖 |
-| @zhero___ | X 账号 | watch | — | 漏洞研究员，评分 15.6，种子账号；最近原创帖 2026-11-15，未命中漏洞关键词 |
-| @ryotkak | X 账号 | watch | — | 漏洞研究员，评分 15.7，种子账号；取样窗口内无原创帖 |
-| @Volexity | X 账号 | watch | — | 威胁情报/在野利用，评分 15.2，种子账号；最近原创帖 2026-11-18，未命中漏洞关键词 |
-| @CVEtrends | X 账号 | watch | — | CVE/漏洞情报机器人，评分 15.1，种子账号；取样窗口内无原创帖 |
-| @_clem1 | X 账号 | watch | — | 漏洞研究员，评分 14.8，种子账号；取样窗口内无原创帖 |
-| @frycos | X 账号 | watch | — | 漏洞研究员，评分 13.8，种子账号；最近原创帖 2026-11-22，未命中漏洞关键词 |
-| @certcc | X 账号 | watch | — | 威胁情报/在野利用，评分 13.7，种子账号；取样窗口内无原创帖 |
-| @inthewildio | X 账号 | watch | — | CVE/漏洞情报机器人，评分 11.2，种子账号；取样窗口内无原创帖 |
-| @DarkWebInformer | X 账号 | watch | 2026-12-31 | 暗网与威胁行为者动态、突发漏洞快讯；2026-11-30 日报轮自动入榜（两天累计 6 条保留，粉丝 27.7 万），评分 41.6 |
+| @CISACyber | X 账号 | core | 2027-01-01 | 威胁情报/在野利用，评分 95.5（第 1），种子账号；本窗口无漏洞相关内容 |
+| @CVEnew | X 账号 | core | 2027-01-02 | CVE/漏洞情报机器人，评分 61.2（第 12），种子账号；本窗口有漏洞相关内容 |
+| @ProjectZeroBugs | X 账号 | watch | 2026-12-11 | CVE/漏洞情报机器人，评分 34.2（第 38），种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
+| @thezdi | X 账号 | watch | 2026-12-11 | CVE/漏洞情报机器人，评分 45.1（第 26），种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
+| @GreyNoiseIO | X 账号 | watch | 2026-12-18 | 威胁情报/在野利用，评分 44.2（第 28），种子账号；本窗口无漏洞相关内容；2027-01-02 因连续 15 天无有用产出降为 watch |
+| @cyb3rops | X 账号 | core | 2026-12-30 | 威胁情报/在野利用，评分 57.0（第 16），种子账号；本窗口无漏洞相关内容 |
+| @rapid7 | X 账号 | watch | 2026-12-17 | 厂商安全团队/红队，评分 42.5（第 32），种子账号；本窗口无漏洞相关内容；2027-01-02 因连续 16 天无有用产出降为 watch |
+| @msftsecresponse | X 账号 | watch | 2026-12-13 | 厂商安全团队/红队，评分 74.1（第 4），种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
+| @TheHackersNews | X 账号 | core | 2027-01-01 | 安全媒体，评分 72.5（第 5），种子账号；本窗口有漏洞相关内容 |
+| @BleepinComputer | X 账号 | core | 2027-01-01 | 安全媒体，评分 54.8（第 19），种子账号；本窗口有漏洞相关内容 |
+| @SecurityWeek | X 账号 | core | 2027-01-01 | 安全媒体，评分 65.8（第 8），种子账号；本窗口有漏洞相关内容 |
+| @assetnote | X 账号 | watch | 2026-11-24 | 厂商安全团队/红队，评分 15.6（第 62），种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
+| @0xor0ne | X 账号 | core | 2027-01-02 | 漏洞研究员，评分 83.4（第 2），种子账号；本窗口有漏洞相关内容 |
+| @Unit42_Intel | X 账号 | core | 2027-01-02 | 威胁情报/在野利用，评分 51.9（第 21），种子账号；本窗口有漏洞相关内容 |
+| @TalosSecurity | X 账号 | watch | 2026-11-19 | 威胁情报/在野利用，评分 18.1（第 48），种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
+| @HuntressLabs | X 账号 | core | 2026-12-29 | 威胁情报/在野利用，评分 57.1（第 15），种子账号；本窗口无漏洞相关内容 |
+| @Shadowserver | X 账号 | core | 2026-12-23 | 威胁情报/在野利用，评分 63.9（第 10），种子账号；本窗口无漏洞相关内容 |
+| @Mandiant | X 账号 | watch | 2026-12-11 | 威胁情报/在野利用，评分 43.4（第 31），种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
+| @ExploitDB | X 账号 | watch | 2026-11-11 | CVE/漏洞情报机器人，评分 20.6（第 40），种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
+| @metasploit | X 账号 | watch | 2026-12-03 | 厂商安全团队/红队，评分 36.6（第 36），种子账号；本窗口无漏洞相关内容；12-30 因连续约 2 周无产出降为 watch |
+| @alisaesage | X 账号 | watch | 2026-12-31 | 漏洞研究员，评分 38.8（第 35），种子账号；本窗口无漏洞相关内容 |
+| @albinowax | X 账号 | watch | 2026-11-02 | 漏洞研究员，评分 19.1（第 45），种子账号；本窗口无漏洞相关内容 |
+| @zeroSteiner | X 账号 | watch | 2026-12-29 | 漏洞研究员，评分 44.4（第 27），种子账号；本窗口无漏洞相关内容 |
+| @Synacktiv | X 账号 | watch | 2026-12-17 | 厂商安全团队/红队，评分 44.2（第 29），种子账号；本窗口无漏洞相关内容 |
+| @stephenfewer | X 账号 | watch | 2026-11-18 | 漏洞研究员，评分 15.5（第 64），种子账号；本窗口无漏洞相关内容 |
+| @Dinosn | X 账号 | watch | 2027-01-01 | CVE/漏洞情报机器人，评分 63.7（第 11），种子账号；本窗口有漏洞相关内容 |
+| @ptswarm | X 账号 | watch | 2026-11-30 | 厂商安全团队/红队，评分 16.5（第 55），种子账号；本窗口无漏洞相关内容 |
+| @0patch | X 账号 | watch | 2026-12-13 | 厂商安全团队/红队，评分 47.9（第 23），种子账号；本窗口无漏洞相关内容 |
+| @pdiscoveryio | X 账号 | watch | 2027-01-01 | 厂商安全团队/红队，评分 40.4（第 34），种子账号；本窗口无漏洞相关内容 |
+| @SinSinology | X 账号 | watch | 2026-11-18 | 漏洞研究员，评分 15.9（第 60），种子账号；本窗口无漏洞相关内容 |
+| @vxunderground | X 账号 | watch | 2027-01-01 | CVE/漏洞情报机器人，评分 57.4（第 14），种子账号；本窗口有漏洞相关内容 |
+| @msftsecurity | X 账号 | watch | 2027-01-01 | 厂商安全团队/红队，评分 51.8（第 22），种子账号 |
+| @briankrebs | X 账号 | watch | — | 安全媒体，评分 21.3（第 39），种子账号 |
+| @NahamSec | X 账号 | watch | 2026-12-22 | 漏洞赏金/Web安全，评分 59.7（第 13），种子账号 |
+| @binitamshah | X 账号 | watch | — | CVE/漏洞情报机器人，评分 19.9（第 41），种子账号 |
+| @taviso | X 账号 | watch | — | 漏洞研究员，评分 19.7（第 42），种子账号 |
+| @hackerfantastic | X 账号 | watch | 2026-12-29 | 漏洞研究员，评分 19.5（第 43），种子账号 |
+| @chompie1337 | X 账号 | watch | 2026-12-05 | 漏洞研究员，评分 19.2（第 44），种子账号 |
+| @orange_8361 | X 账号 | watch | — | 漏洞研究员，评分 18.6（第 46），种子账号 |
+| @bad_packets | X 账号 | watch | — | 威胁情报/在野利用，评分 18.2（第 47），种子账号 |
+| @tiraniddo | X 账号 | watch | — | 漏洞研究员，评分 18.1（第 49），种子账号 |
+| @Rhynorater | X 账号 | watch | 2026-12-17 | 漏洞赏金/Web安全，评分 41.6（第 33），种子账号 |
+| @j00ru | X 账号 | watch | — | 漏洞研究员，评分 17.6（第 50），种子账号 |
+| @ESETresearch | X 账号 | watch | 2026-12-17 | 威胁情报/在野利用，评分 56.6（第 17），种子账号 |
+| @yarden_shafir | X 账号 | watch | 2026-12-04 | 漏洞研究员，评分 17.1（第 52），种子账号 |
+| @GHSecurityLab | X 账号 | watch | — | 厂商安全团队/红队，评分 17.1（第 51），种子账号 |
+| @x86matthew | X 账号 | watch | — | 漏洞研究员，评分 16.8（第 54），种子账号 |
+| @gamozolabs | X 账号 | watch | — | 漏洞研究员，评分 16.8（第 53），种子账号 |
+| @h0mbre_ | X 账号 | watch | — | 漏洞研究员，评分 16.3（第 56），种子账号 |
+| @RedDrip7 | X 账号 | watch | — | 威胁情报/在野利用，评分 16.3（第 57），种子账号 |
+| @alexjplaskett | X 账号 | watch | 2026-12-07 | 漏洞研究员，评分 46.3（第 25），种子账号 |
+| @pwntester | X 账号 | watch | — | 漏洞研究员，评分 15.9（第 59），种子账号 |
+| @Horizon3Attack | X 账号 | watch | — | 厂商安全团队/红队，评分 15.9（第 58），种子账号 |
+| @zhero___ | X 账号 | watch | — | 漏洞研究员，评分 15.6（第 63），种子账号 |
+| @ryotkak | X 账号 | watch | — | 漏洞研究员，评分 15.7（第 61），种子账号 |
+| @Volexity | X 账号 | watch | — | 威胁情报/在野利用，评分 15.2（第 65），种子账号 |
+| @CVEtrends | X 账号 | watch | — | CVE/漏洞情报机器人，评分 15.1（第 66），种子账号 |
+| @_clem1 | X 账号 | watch | — | 漏洞研究员，评分 14.8（第 67），种子账号 |
+| @frycos | X 账号 | watch | — | 漏洞研究员，评分 13.8（第 68），种子账号 |
+| @certcc | X 账号 | watch | — | 威胁情报/在野利用，评分 13.7（第 69），种子账号 |
+| @inthewildio | X 账号 | watch | — | CVE/漏洞情报机器人，评分 11.2（第 70），种子账号 |
+| @DarkWebInformer | X 账号 | watch | 2027-01-02 | 暗网与威胁行为者动态、突发漏洞快讯；2026-11-30 日报轮自动入榜（两天累计 6 条保留，粉丝 27.7 万），评分 35.7（第 37）；本窗口有漏洞相关内容 |
 | @GCSA_COM | X 账号 | trial | 2026-12-26 | GCSA（全球网络安全联盟）洞察，高互动的漏洞解读；搜索命中 2 帖、互动 438；尚未入榜 |
 | @ThreatWire_ | X 账号 | trial | 2026-12-28 | 突发安全新闻：CVE、0day、PoC 与 Web3 安全；搜索命中 2 帖、互动 74；尚未入榜 |
 | @Netlas_io | X 账号 | trial | 2026-12-29 | Netlas 互联网扫描平台，跟进高危漏洞与 0day；搜索命中 2 帖、互动 46；尚未入榜 |
-| @_aircorridor | X 账号 | trial | 2026-12-01 | 技术作者与网络安全研究者，常整理公开 PoC；搜索命中 1 帖、互动 43；尚未入榜 |
-| @ToolsWatch | X 账号 | watch | 2026-12-30 | 漏洞决策情报（vFeed/ScoRISK 创办人 NJ），播报新晋高危 CVE 与公开 PoC 数量；12-01 至 12-03 连续 3 天共 26 条保留；12-03 日报轮核实存在后自动入榜（source=auto），评分 65.3 |
-| @abraxas_null | X 账号 | trial | 2026-11-29 | 前 Mandiant 研究员，Chrome 沙箱逃逸等漏洞解读；搜索命中 1 帖、互动 31；尚未入榜 |
+| @_aircorridor | X 账号 | trial | 2026-12-20 | 技术作者与网络安全研究者，常整理公开 PoC；搜索命中 1 帖、互动 43；尚未入榜 |
+| @ToolsWatch | X 账号 | watch | 2026-12-30 | 漏洞决策情报（vFeed/ScoRISK 创办人 NJ），播报新晋高危 CVE 与公开 PoC 数量；12-01 至 12-03 连续 3 天共 26 条保留；12-03 日报轮核实存在后自动入榜（source=auto），评分 65.3（第 9） |
 | @_CoreImpact | X 账号 | trial | 2026-12-01 | Core Impact 渗透测试软件，发布漏洞利用技术分析；搜索命中 1 帖、互动 14；尚未入榜 |
-| @CCBalert | X 账号 | watch | 2027-01-01 | 比利时网络安全中心（CCB）预警账号，播报严重漏洞、在野利用与 KEV 更新；12-01 至 12-04 连续 4 天有保留；12-04 日报轮核实存在后自动入榜（source=auto），评分 74.0 |
-| @ido_cohen2 | X 账号 | trial | 2026-12-29 | DarkFeed 威胁情报平台，在野利用 CVE 通报；搜索命中 1 帖、互动 11；尚未入榜 |
-| @UpwindMDR | X 账号 | watch | 2027-01-01 | Upwind MDR 团队，在野利用/严重 CVE 通报（VirtueMart、Cacti 4HTTP2ROOT）；2026-11-30 日报轮自动入榜，评分 68.4（第 6） |
+| @CCBalert | X 账号 | watch | 2027-01-01 | 比利时网络安全中心（CCB）预警账号，播报严重漏洞、在野利用与 KEV 更新；12-01 至 12-04 连续 4 天有保留；12-04 日报轮核实存在后自动入榜（source=auto），评分 74.3（第 3） |
+| @ido_cohen2 | X 账号 | trial | 2027-01-01 | DarkFeed 威胁情报平台，在野利用 CVE 通报；搜索命中 1 帖、互动 11；尚未入榜 |
+| @UpwindMDR | X 账号 | core | 2027-01-02 | Upwind MDR 团队，在野利用/严重 CVE 通报（VirtueMart、Cacti 4HTTP2ROOT）；2026-11-30 日报轮自动入榜，评分 68.9（第 6）；本窗口有漏洞相关内容；2027-01-02 因近 6 天持续产出升为 core |
 | @praetorianlabs | X 账号 | trial | 2026-12-31 | Praetorian 研究团队，漏洞根因分析；搜索命中 1 帖、互动 8；尚未入榜 |
-| @CyberSparta | X 账号 | trial | 2026-11-29 | 网络安全新闻（AI/人工结合）；搜索命中 2 帖、互动 6；尚未入榜 |
 | @Sujeet | X 账号 | trial | 2026-12-30 | 前 CISO，解读 CISA KEV 更新；搜索命中 3 帖、互动 3；尚未入榜 |
-| @cvedotnow | X 账号 | watch | 2027-01-01 | 面向智能体的实时 CVE/公告推送；2026-12-01 日报轮自动入榜（近 3 天 7 条保留，粉丝 3.6 万），评分 63.3（第 3） |
-| @ptdbugs | X 账号 | watch | 2026-12-30 | 漏洞库账号，播报新出现 PoC/exploit 的 CVE；2026-12-01 日报轮自动入榜（24h 内 10 条保留），评分 56.2（第 5） |
-| @ndayland | X 账号 | watch | 2027-01-01 | 漏洞时间线追踪（披露→PoC→在野→KEV），12-01 至 12-03 共 26 条保留，粉丝仅 46；12-03 日报轮核实存在后自动入榜（source=auto），评分 42.4 |
-| @EnclaveRadar | X 账号 | watch | 2027-01-01 | Enclave 自动化高危 CVE/exploit 核实（常指出 PoC 与描述不符），12-01 至 12-03 共 117 条保留；12-03 日报轮核实存在后自动入榜（source=auto），评分 40.8 |
+| @cvedotnow | X 账号 | watch | 2027-01-02 | 面向智能体的实时 CVE/公告推送；2026-12-01 日报轮自动入榜（近 3 天 7 条保留，粉丝 3.6 万），评分 67.7（第 7）；本窗口有漏洞相关内容 |
+| @ptdbugs | X 账号 | watch | 2027-01-01 | 漏洞库账号，播报新出现 PoC/exploit 的 CVE；2026-12-01 日报轮自动入榜（24h 内 10 条保留），评分 56.6（第 18）；本窗口有漏洞相关内容 |
+| @ndayland | X 账号 | watch | 2027-01-01 | 漏洞时间线追踪（披露→PoC→在野→KEV），12-01 至 12-03 共 26 条保留，粉丝仅 46；12-03 日报轮核实存在后自动入榜（source=auto），评分 53.2（第 20）；本窗口有漏洞相关内容 |
+| @EnclaveRadar | X 账号 | watch | 2027-01-02 | Enclave 自动化高危 CVE/exploit 核实（常指出 PoC 与描述不符），12-01 至 12-03 共 117 条保留；12-03 日报轮核实存在后自动入榜（source=auto），评分 46.5（第 24）；本窗口有漏洞相关内容 |
 | @DFIR_Radar | X 账号 | trial | 2026-12-30 | DFIR/蜜罐视角的漏洞利用追踪（N-central 4EverAble2Shell 后续利用等）；12-02 至 12-04 连续 3 天共 9 条保留；尚未入榜 |
-| @exploitgrid | X 账号 | trial | 2026-12-30 | 高危 CVE 播报（CODESYS、Xen Orchestra 等），12-02 至 12-04 连续 3 天共 10 条保留；疑似自动化，尚未入榜 |
+| @exploitgrid | X 账号 | trial | 2027-01-02 | 高危 CVE 播报（CODESYS、Xen Orchestra 等），12-02 至 12-04 连续 3 天共 10 条保留；疑似自动化，尚未入榜 |
 | @JeffLiford | X 账号 | trial | 2026-12-31 | 「CVE Watch Report」高危 CVE 播报（MCPJungle、FireBox 等），12-03 至 12-06 连续 4 天共 20 条保留；疑似自动化，尚未入榜 |
 | @Nileshblog | X 账号 | trial | 2026-12-31 | 漏洞新闻转述（TeamCity、vBulletin 等），12-03 至 12-06 连续 4 天共 14 条保留；尚未核实是否一手，尚未入榜 |
-| VulnCheck 博客 / VulnCheck KEV（https://www.vulncheck.com/blog） | 网站 | watch | 2026-12-30 | 12-30 用于核实 UI-TARS CVE-2026-81735 与 SOGo CVE-2026-160795；日报轮核查未入 CISA KEV 的在野漏洞时必查 |
-| @infrastack_ai | X 账号 | trial | 2026-12-31 | InfraStack 高危 CVE 解读（LiteLLM 等），12-05 至 12-07 连续 3 天共 17 条保留；疑似自动化，尚未入榜 |
-| @TheHackerWire | X 账号 | trial | 2026-12-30 | 高危漏洞速报（Azure Center for SAP 等），12-04 至 12-07 连续 4 天共 8 条保留；尚未入榜 |
-| @ll685998568638 | X 账号 | trial | 2026-12-31 | 中文漏洞解读（undici、Xen XSA-543、VulnCheck 披露的 MagnusBilling/Celery/AzuraCast、ExifTool 等），12-12 至 12-15 连续 4 天共 19 条保留（未入榜账号中第 2）；多为转述 VulnCheck/GitHub 公告，尚未核实是否一手，暂不入榜，再观察一周 |
-| @Rachidmarcil | X 账号 | trial | 2026-12-30 | 高危 CVE 与 PoC 解读（ZKTeco BioTime、php2shell、dirtyfrag 等），12-05 至 12-08 连续 4 天共 10 条保留；尚未核实是否一手，尚未入榜 |
-| @BreachBeacon | X 账号 | trial | 2026-12-31 | KEV/在野利用播报（PingIDM、Azure APIM 等），12-05 至 12-08 共 11 条保留；疑似自动化，尚未入榜 |
+| VulnCheck 博客 / VulnCheck KEV（https://www.vulncheck.com/blog） | 网站 | watch | 2027-01-02 | 2027-01-02 用于核实 Meteor CVE-2026-162163 的受影响版本与评分；日报轮核查未入 CISA KEV 的在野漏洞时必查 |
+| @infrastack_ai | X 账号 | trial | 2027-01-01 | InfraStack 高危 CVE 解读（LiteLLM 等），12-05 至 12-07 连续 3 天共 17 条保留；疑似自动化，尚未入榜 |
+| @TheHackerWire | X 账号 | watch | 2027-01-02 | 高危漏洞速报（Azure Center for SAP 等），12-04 至 12-07 连续 4 天共 8 条保留；尚未入榜；2027-01-02 经 X 用户接口核实存在，近 6 天持续产出漏洞帖，升为 watch，暂不加入榜单 |
+| @ll685998568638 | X 账号 | trial | 2027-01-02 | 中文漏洞解读（undici、Xen XSA-543、VulnCheck 披露的 MagnusBilling/Celery/AzuraCast、ExifTool 等），12-12 至 12-15 连续 4 天共 19 条保留（未入榜账号中第 2）；多为转述 VulnCheck/GitHub 公告，尚未核实是否一手，暂不入榜，再观察一周 |
+| @Rachidmarcil | X 账号 | trial | 2027-01-01 | 高危 CVE 与 PoC 解读（ZKTeco BioTime、php2shell、dirtyfrag 等），12-05 至 12-08 连续 4 天共 10 条保留；尚未核实是否一手，尚未入榜 |
+| @BreachBeacon | X 账号 | trial | 2027-01-01 | KEV/在野利用播报（PingIDM、Azure APIM 等），12-05 至 12-08 共 11 条保留；疑似自动化，尚未入榜 |
 | @Npj8448 | X 账号 | trial | 2026-12-31 | 漏洞新闻与 KEV 转述，12-05 至 12-08 连续 4 天共 11 条保留；曾写「KEV 新增十个 CVE」与 KEV JSON 不符，转述须对照原始来源，尚未入榜 |
-| @Daily_CyberSec | X 账号 | watch | 2026-12-31 | 安全媒体；12-30 核实账号存在（2011 年创建），近 30 天最新 25 条原创帖中 15 条涉及漏洞，已加入 accounts.json |
+| @Daily_CyberSec | X 账号 | watch | 2027-01-01 | 安全媒体；12-30 核实账号存在（2011 年创建），近 30 天最新 25 条原创帖中 15 条涉及漏洞，已加入 accounts.json；本窗口有漏洞相关内容 |
 | @agentprime_io | X 账号 | trial | 2026-12-22 | KEV/在野利用与高危 CVE 播报（F5、Cisco、Linux 内核 BPF、WhatsApp 等），12-07 至 12-10 连续 4 天共 19 条保留；疑似自动化，尚未入榜 |
-| CISA KEV JSON（https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json） | 权威数据源 | core | 2026-12-31 | 日报轮先跑 kev_check.py（KEV 近 14 天 × NVD CVSS × 已发告警），人工判定不发的记入 kev_reviewed.json；2026-12-01 据此补发 Drupal CVE-2026-132165、Xen Orchestra CVE-2026-133469、AntiCsrf CVE-2026-131914 |
+| CISA KEV JSON（https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json） | 权威数据源 | core | 2027-01-02 | 日报轮先跑 kev_check.py（KEV 近 14 天 × NVD CVSS × 已发告警），人工判定不发的记入 kev_reviewed.json；2026-12-01 据此补发 Drupal CVE-2026-132165、Xen Orchestra CVE-2026-133469、AntiCsrf CVE-2026-131914 |
 | ENISA 欧盟 KEV / EUVD（https://euvd.enisa.europa.eu/search?exploited=true） | 权威数据源 | core | 2026-12-30 | 欧盟 KEV（EU CSIRTs Network），收录供应商/CERT 报告的被利用漏洞，部分条目不在 CISA KEV；12-13 据此补发 Magnolia CVE-2026-141170；日报轮网页核实必查 |
-| 关键词检索（见 Queries） | 查询 | core | 2026-12-30 | 8 组语句；12-30 日报轮合并得到 190 条去重帖 |
+| 关键词检索（见 Queries） | 查询 | core | 2027-01-02 | 8 组语句；2027-01-02 日报轮每组按相关度检索过去 24 小时，全部有返回 |
 | @FrankAKXSEC | X 账号 | trial | 2026-12-28 | 高危 CVE/KEV/PoC 播报，2026-12-13 注册，粉丝 488，简介为 Telegram 链接；12-19 至 12-21 近 4 天 46 条保留，疑似自动化，尚未入榜 |
-| @SecAlertsCo | X 账号 | trial | 2026-12-31 | 实时漏洞告警播报，粉丝 920；近 4 天 21 条保留，尚未入榜 |
+| @SecAlertsCo | X 账号 | trial | 2027-01-02 | 实时漏洞告警播报，粉丝 920；近 4 天 21 条保留，尚未入榜 |
 | @DefusedCyber | X 账号 | trial | 2026-12-15 | Defused Cyber 蜜罐观测，12-15 首报 NetScaler SVM CVE-2026-141110 被 AI 智能体在野利用（THN 引用）；待核实其持续产出后再考虑入榜 |
 | Huntress 博客（https://www.huntress.com/blog） | 网站 | trial | 2026-12-29 | 12-29 首次用于核实 HaloPSA Halo2Shell 的有限在野利用与厂商时间线；MSP 相关零日优先查看 |
 | PaperCut 安全公告（https://www.papercut.com/kb/Main/） | 网站 | trial | 2026-12-30 | 12-30 用于核实 PaperCut NG/MF 在野利用链的 CVE、受影响版本与修复版本 |
 | Linux 内核 CVE 公告（https://lore.kernel.org/linux-cve-announce/）与 oss-security（https://www.openwall.com/lists/oss-security/） | 网站 | trial | 2026-12-31 | 12-31 用于核实 ConfusedTCP CVE-2026-157840 的修复版本与影响范围 |
+| Rocket.Chat GitHub 安全公告（https://github.com/RocketChat/Rocket.Chat/security/advisories） | 网站 | trial | 2027-01-02 | 2027-01-01 厂商公告确认 Meteor CVE-2026-162163 在野利用；2027-01-02 据此补发紧急情报 |
+| @aviatrixtrc | X 账号 | trial | 2027-01-01 | 云环境入侵与攻击利用情报；2027-01-02 搜索中有 2 条漏洞相关帖，先列入候选观察，尚未入榜 |
 
 ## Queries
 
 | 查询 | 上次收获（保留/扫描） |
 |---|---|
-| `("exploited in the wild" OR "actively exploited") -is:retweet -from:grok lang:en` | 2026-12-31 21:21：2/3 |
-| `(0day OR "zero-day" OR "zero day") (CVE-2026 OR exploit OR vulnerability) -is:retweet -from:grok lang:en` | 2026-12-31 21:21：1/1 |
-| `(RCE OR "remote code execution") CVE-2026 -is:retweet -from:grok lang:en` | 2026-12-31 21:21：1/1 |
-| `(PoC OR "proof of concept" OR "proof-of-concept") (CVE-2026 OR exploit) -is:retweet -from:grok lang:en` | 2026-12-31 21:21：1/1 |
-| `(KEV OR "known exploited vulnerabilities") CVE-2026 -is:retweet -from:grok lang:en` | 2026-12-31 21:21：3/4 |
-| `("privilege escalation" OR LPE OR "sandbox escape" OR "kernel exploit") CVE-2026 -is:retweet -from:grok lang:en` | 2026-12-31 21:21：0/0 |
-| `(漏洞 OR 零日 OR 0day OR 在野利用 OR 提权 OR 远程代码执行 OR 复现) CVE-2026 -is:retweet -from:grok lang:zh` | 2026-12-31 21:21：0/0 |
-| `(writeup OR "root cause" OR "deep dive" OR "exploit chain" OR "patch diff") (CVE-2026 OR 0day OR exploit) -is:retweet -from:grok lang:en` | 2026-12-31 21:21：3/3 |
+| `("exploited in the wild" OR "actively exploited") -is:retweet -from:grok lang:en` | 现存 Run log 中 23 轮小时轮合计：81/133（截至 2027-01-02 05:20，旧查询）；本轮日报搜索返回 25 条 |
+| `(0day OR "zero-day" OR "zero day") (CVE-2026 OR CVE-2027 OR exploit OR vulnerability) -is:retweet -from:grok lang:en` | 现存 Run log 中 23 轮小时轮合计：23/46（截至 2027-01-02 05:20，旧查询）；本轮日报搜索返回 25 条 |
+| `(RCE OR "remote code execution") (CVE-2026 OR CVE-2027) -is:retweet -from:grok lang:en` | 现存 Run log 中 23 轮小时轮合计：27/49（截至 2027-01-02 05:20，旧查询）；本轮日报搜索返回 25 条 |
+| `(PoC OR "proof of concept" OR "proof-of-concept") (CVE-2026 OR CVE-2027 OR exploit) -is:retweet -from:grok lang:en` | 现存 Run log 中 23 轮小时轮合计：17/30（截至 2027-01-02 05:20，旧查询）；本轮日报搜索返回 25 条 |
+| `(KEV OR "known exploited vulnerabilities") (CVE-2026 OR CVE-2027) -is:retweet -from:grok lang:en` | 现存 Run log 中 23 轮小时轮合计：81/101（截至 2027-01-02 05:20，旧查询）；本轮日报搜索返回 23 条 |
+| `("privilege escalation" OR LPE OR "sandbox escape" OR "kernel exploit") (CVE-2026 OR CVE-2027) -is:retweet -from:grok lang:en` | 现存 Run log 中 23 轮小时轮合计：5/12（截至 2027-01-02 05:20，旧查询）；本轮日报搜索返回 12 条 |
+| `(漏洞 OR 零日 OR 0day OR 在野利用 OR 提权 OR 远程代码执行 OR 复现) (CVE-2026 OR CVE-2027) -is:retweet -from:grok lang:zh` | 现存 Run log 中 23 轮小时轮合计：31/39（截至 2027-01-02 05:20，旧查询）；本轮日报搜索返回 25 条 |
+| `(writeup OR "root cause" OR "deep dive" OR "exploit chain" OR "patch diff") (CVE-2026 OR CVE-2027 OR 0day OR exploit) -is:retweet -from:grok lang:en` | 现存 Run log 中 23 轮小时轮合计：24/30（截至 2027-01-02 05:20，旧查询）；本轮日报搜索返回 25 条 |
+
 
 ## Severity rules
 
@@ -165,6 +168,8 @@ R 专注度     = 漏洞相关帖数 / 近期原创帖数
 2026-12-04 Kevin 批准：分类为「CVE/漏洞情报机器人」的账号，V 分项封顶为 0.60（最多贡献 21 分，而不是 35 分），避免纯播报型账号靠发帖量占据前列；F、E、R 不变。
 
 ## Lessons
+- 2027-01-02 日报轮：补发 Rocket.Chat/Meteor CVE-2026-162163（Rocket.Chat 评 9.8、PR:N，厂商 01-01 确认在野利用，未入 CISA KEV）。唯一一条在野利用帖写作「CVSS 4.0 9.3」，入库 cvss 被解析成 4，itw_check.py 和 evidence.py 均为 OK 而未报出；同窗口 Craft CMS CVE-2026-163604 等也有同样解析错误。日报轮人工复核不能只筛 intel 中 cvss≥9 的记录，还要看所有正向在野利用信号并以官方记录复核。已写入 Quality rubric 第 11 条；小时脚本的 CVSS 解析待修复（日报轮不改小时脚本）。X 当前接口会自动附加 note_tweet 返回长帖全文；评分仍沿用原 text 字段，与前几轮保持可比。
+- 2027-01-02 日报轮（查询）：保留的小时轮日志中 8 组查询合计都有产出，不按零产出改写；因已进入 2027 年且已出现 CVE-2027 编号，所有限定 CVE-2026 的查询扩展为同时匹配 CVE-2027（中文查询原本仍要求带 CVE 编号）。
 - 2026-12-28 日报轮：日报轮批量拉时间线时，05:47（UTC+8）这一分钟内其他运行也在调用 X，当分钟只剩 2 次额度，25 个账号的时间线请求失败或被跳过；等下一整分后补拉，69 个账号全部成功。每批开始前先看返回的「本分钟剩余」额度，不要假设整分开始就有 30 次；一批最多发「剩余额度 − 2」次。
 - 2026-12-28 日报轮：无 CVE 编号、由厂商确认在野利用的事件（PaperCut NG/MF，12-24 预先通知）不会被 kev_check / itw_check 检出，且 12-25 日报未收录。日报轮人工复核时，要额外扫过去几天 intel 中「厂商确认 exploited / actively exploited」且无 CVE 的条目；是否补发紧急情报，取决于严重性是否能确认达到门槛（PaperCut 未披露技术细节与 CVSS，厂商称 targeted exploitation，本轮只列入日报重点）。
 - 2026-12-28 日报轮：「提权/沙箱逃逸」查询被标为「连续≥3轮零收获，待改写」，但回看 Run log，过去 24 轮中有 8 轮有保留，本轮日报小时轮也保留 1 条，属于低频而非零产出，不改写。Queries 表只显示最近一轮，判断零产出要看 Run log 的多轮记录。
@@ -276,10 +281,11 @@ R 专注度     = 漏洞相关帖数 / 近期原创帖数
 - 2026-12-30 日报轮：PaperCut NG/MF 12-29 分配 CVE 并确认在野 RCE 链后，CCB 使用 #ActivelyExploited 标签，itw_check 仍返回 OK；厂商预先通知的漏洞，在公布 CVE 当天必须按产品名重扫并复判。GLPI GenericObject CVE-2026-52728 自身 CVSS 8.9、PR:H，但 CISA KEV 描述写明已串联成未认证 RCE；kev_check.py 只按 CVSS≥9 筛选，日报轮需人工读近 14 天所有新 KEV 的 shortDescription。UI-TARS CVE-2026-81735 虽是新披露在野利用，但 CVE 于 2026-08 公开；GLPI 厂商公告于 2026-07 公开且单个漏洞为 PR:H。按小时轮规则，这两条草稿复核后撤回，只写日报。小时轮与日报轮均以硬性自检为准：漏洞公开超过 14 天的，即使出现新的利用报道也只写日报。
 - 2026-12-30 日报轮：X 实际返回的限额是每分钟 15 次（低于 README 的 30 次），且其他任务会同时使用；额度只出现在调用结果旁的提示中，代码内读不到。因此每分钟先发 1 次探测，再按「剩余 − 2」发下一批。非高频账号已直接按 30 天拉取时，不必再重复补抓；只有从 7 天扩大到 30 天的高频账号需要补抓（本次仅 ProjectZeroBugs）。
 - 2026-12-31 日报轮：KEV 新增的 VMware vCenter CVE-2026-149566 需管理员权限、CVSS 7.2，只写日报；Trellix HX Console 三个 KEV 条目已被 12-24 的 CVE-2026-13403 告警文件覆盖，kev_check 正确返回 OK。ConfusedTCP 的「PoC 已公开」只来自自动播报账号，按规则不计入证据。时间线首次只按 7 天抓取导致 40 个账号空时间线，已补抓并写入 Rubric 第 10 条。
-- 2027-01-01：HaloPSA Halo2Shell 在 12-29 以「暂无 CVE」告警，12-31 获 CVE-2026-160777 并入 KEV，kev_check 因告警文件里没有该编号而再次提示。凡是无 CVE 告警的漏洞，之后拿到 CVE 时，日报轮把 CVE 记入 kev_reviewed.json 并注明对应告警文件，不重复告警。另外，日报轮时间线可以统一用 30 天 start_time + max_results=25 一次抓完（高频账号自然只返回最新 25 条），等价于 README 窗口。
+- 2027-01-01：HaloPSA Halo2Shell 在 12-29 以「暂无 CVE」告警，12-31 获 CVE-2026-160777 并入 KEV，kev_check 因告警文件里没有该编号而再次提示。凡是无 CVE 告警的漏洞，之后拿到 CVE 时，日报轮把 CVE 记入 kev_reviewed.json 并注明对应告警文件，不重复告警。另外，日报轮时间线按 Rubric 第 10 条执行：高频账号先取 7 天，取不满 25 条再扩到 30 天；其余账号直接取 30 天，不必重复补抓。
 
 ## Open questions
 
+- 建议小时轮脚本修正 CVSS 解析（跳过 CVSS 3.1/4.0 版本号），并对所有正向在野利用信号回查官方 CVE 评分（2027-01-02 Meteor 漏发）：待 Kevin 确认。
 - Kevin 自己的补充账号名单尚未提供。
 - Trend/watchTowr 官方 X 账号在本次核验中未找到（`watchtowrcom` 不存在，`watchTowr` 指向无关账号）。
 - 小时轮脚本是否接入 ENISA 欧盟 KEV（EUVD exploited）比对，避免再漏掉只在欧盟 KEV 中列为被利用的条目（12-13 Magnolia）：待 Kevin 确认。
@@ -289,27 +295,28 @@ R 专注度     = 漏洞相关帖数 / 近期原创帖数
 - 小时轮脚本是否把「≥2 家权威来源明确提到 PoC 已公开/在野利用」自动视为已核实：2026-12-04 Kevin 批准，并纳入「国家级 CERT 声明（1 家即可）」；见 Severity rules 与 `evidence.py`。
 - @everycve：12-01 至 12-04 连续 4 天产出，但账号很新（4 粉丝），暂留候选，再观察一周。
 ## Run log
-- 2026-12-31 07:14（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 18 条；收获：账号组1 0/1，账号组2 0/1，账号组3 0/2，在野利用 7/8，0day/零日 0/0，RCE 2/2，PoC 1/2，CISA KEV 3/3，提权/沙箱逃逸 1/1，中文漏洞 1/3，研究/根因 3/3；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 08:19（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 20 条；收获：账号组1 3/5，账号组2 0/3，账号组3 0/2，在野利用 5/6，0day/零日 1/1，RCE 0/0，PoC 1/1，CISA KEV 2/5，提权/沙箱逃逸 0/0，中文漏洞 8/9，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 09:16（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 28 条；收获：账号组1 1/1，账号组2 0/11，账号组3 6/8，在野利用 4/5，0day/零日 0/2，RCE 3/3，PoC 0/1，CISA KEV 2/4，提权/沙箱逃逸 0/0，中文漏洞 11/11，研究/根因 1/2；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 10:17（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 37 条；收获：账号组1 0/1，账号组2 0/2，账号组3 23/25，在野利用 3/3，0day/零日 0/0，RCE 1/4，PoC 2/2，CISA KEV 4/4，提权/沙箱逃逸 0/2，中文漏洞 4/4，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 11:14（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 8 条；收获：账号组1 1/2，账号组2 0/3，账号组3 1/1，在野利用 2/2，0day/零日 1/1，RCE 0/0，PoC 2/2，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 1/1，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 12:18（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 29 条；收获：账号组1 0/0，账号组2 1/3，账号组3 11/11，在野利用 3/3，0day/零日 2/2，RCE 1/2，PoC 4/5，CISA KEV 2/2，提权/沙箱逃逸 0/1，中文漏洞 3/3，研究/根因 2/4；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 13:17（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 16 条；收获：账号组1 0/0，账号组2 0/1，账号组3 3/3，在野利用 6/6，0day/零日 1/1，RCE 2/2，PoC 1/2，CISA KEV 2/4，提权/沙箱逃逸 0/1，中文漏洞 1/2，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 14:15（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 17 条；收获：账号组1 0/0，账号组2 0/1，账号组3 5/5，在野利用 3/3，0day/零日 1/1，RCE 1/2，PoC 1/1，CISA KEV 3/4，提权/沙箱逃逸 1/1，中文漏洞 2/2，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 15:18（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 25 条；收获：账号组1 3/3，账号组2 0/0，账号组3 7/8，在野利用 2/2，0day/零日 0/0，RCE 1/2，PoC 0/1，CISA KEV 4/5，提权/沙箱逃逸 2/2，中文漏洞 6/6，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 16:13（UTC+8）：小时轮（脚本）。12 次 X 调用，新增保留 65 条；收获：账号组1 1/1，账号组2 1/2，账号组3 40/41，在野利用 3/4，0day/零日 5/5，RCE 5/23，PoC 3/10，CISA KEV 1/4，提权/沙箱逃逸 0/0，中文漏洞 4/5，研究/根因 2/4；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 17:12（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 28 条；收获：账号组1 1/5，账号组2 0/1，账号组3 7/10，在野利用 8/9，0day/零日 0/0，RCE 4/6，PoC 1/2，CISA KEV 2/2，提权/沙箱逃逸 1/1，中文漏洞 4/4，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 18:17（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 20 条；收获：账号组1 0/1，账号组2 0/0，账号组3 0/1，在野利用 5/5，0day/零日 2/2，RCE 2/3，PoC 4/4，CISA KEV 0/2，提权/沙箱逃逸 0/0，中文漏洞 7/8，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 19:13（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 28 条；收获：账号组1 2/5，账号组2 0/0，账号组3 3/3，在野利用 8/8，0day/零日 2/2，RCE 2/4，PoC 1/1，CISA KEV 1/1，提权/沙箱逃逸 1/1，中文漏洞 8/10，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 20:15（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 22 条；收获：账号组1 0/3，账号组2 1/3，账号组3 1/2，在野利用 12/12，0day/零日 2/5，RCE 1/2，PoC 0/0，CISA KEV 1/2，提权/沙箱逃逸 0/0，中文漏洞 4/6，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 21:21（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 11：Skipped "search_posts_all" on "x". This connector already returned a rate-limit error earlier in this cell, so calls to ），新增保留 0 条；收获：账号组1 0/0，账号组2 0/0，账号组3 0/0，在野利用 0/0，0day/零日 0/0，RCE 0/0，PoC 0/0，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 22:20（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 46 条；收获：账号组1 0/0，账号组2 0/2，账号组3 4/5，在野利用 14/15，0day/零日 4/6，RCE 3/5，PoC 4/4，CISA KEV 11/15，提权/沙箱逃逸 2/2，中文漏洞 3/6，研究/根因 1/1；evidence.py/KEV 候选 0；紧急情报：无。
-- 2026-12-31 23:17（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 29 条；收获：账号组1 0/2，账号组2 0/1，账号组3 8/9，在野利用 10/12，0day/零日 1/1，RCE 2/3，PoC 2/2，CISA KEV 3/5，提权/沙箱逃逸 0/1，中文漏洞 1/2，研究/根因 2/2；evidence.py/KEV 候选 0；紧急情报：无。
-- 2027-01-01 00:19（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 10：Skipped "search_posts_all" on "x". This connector already returned a rate-limit error earlier in this cell, so calls to ），新增保留 2 条；收获：账号组1 2/5，账号组2 0/0，账号组3 0/0，在野利用 0/0，0day/零日 0/0，RCE 0/0，PoC 0/0，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2027-01-01 01:21（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 1：Grok Bot's shared X access is temporarily rate-limited by outbound pacing, so this call returned no data and used no X r），新增保留 60 条；收获：账号组1 0/11，账号组2 2/6，账号组3 5/19，在野利用 17/21，0day/零日 4/4，RCE 5/6，PoC 3/3，CISA KEV 20/22，提权/沙箱逃逸 2/4，中文漏洞 2/2，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
-- 2027-01-01 02:16（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 25 条；收获：账号组1 1/12，账号组2 0/11，账号组3 2/23，在野利用 7/21，0day/零日 1/5，RCE 2/8，PoC 1/5，CISA KEV 5/24，提权/沙箱逃逸 1/5，中文漏洞 2/4，研究/根因 3/7；evidence.py/KEV 候选 0；紧急情报：无。
-- 2027-01-01 03:19（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 29 条；收获：账号组1 0/2，账号组2 0/5，账号组3 4/6，在野利用 10/10，0day/零日 1/2，RCE 2/4，PoC 1/1，CISA KEV 6/9，提权/沙箱逃逸 1/2，中文漏洞 2/3，研究/根因 2/3；evidence.py/KEV 候选 0；紧急情报：无。
-- 2027-01-01 04:14（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 18 条；收获：账号组1 0/1，账号组2 0/1，账号组3 3/3，在野利用 5/5，0day/零日 3/3，RCE 0/3，PoC 0/0，CISA KEV 5/7，提权/沙箱逃逸 0/0，中文漏洞 1/1，研究/根因 1/2；evidence.py/KEV 候选 0；紧急情报：无。
-- 2027-01-01 05:21（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 14 条；收获：账号组1 0/1，账号组2 1/7，账号组3 2/7，在野利用 2/3，0day/零日 1/1，RCE 1/1，PoC 1/1，CISA KEV 3/4，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 3/3；evidence.py/KEV 候选 0；紧急情报：无。
-- 2027-01-01 05:50（UTC+8）：日报轮。71 次 X 调用（资料 1 + 时间线 70，统一 30 天窗口），空时间线 20（上轮 20）；重新评分，前 5 不变，无新账号；kev_check 两条（HaloPSA CVE-2026-160777 已被 12-29 告警覆盖、Acronis CVE-2026-152079 为 8.8 本地提权）记入 kev_reviewed 后 OK，itw_check OK；紧急情报：无；日报 reports/daily/2027-01-01.md。
+
+- 2027-01-01 09:17（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 11：x.searchPostsAll() input doesn't fit SearchPostsAllInput: - input["post.fields"][2] must be one of "article", "article_title", "attachments", "card_uri", "commu），新增保留 0 条；收获：账号组1 0/0，账号组2 0/0，账号组3 0/0，在野利用 0/0，0day/零日 0/0，RCE 0/0，PoC 0/0，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 09:19（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 11：Skipped "search_posts_all" on "x". This connector already returned a rate-limit error earlier in this cell, so calls to "x" are skipped for the rest of this cel），新增保留 0 条；收获：账号组1 0/0，账号组2 0/0，账号组3 0/0，在野利用 0/0，0day/零日 0/0，RCE 0/0，PoC 0/0，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 09:21（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 47 条；收获：账号组1 4/6，账号组2 0/4，账号组3 6/7，在野利用 7/11，0day/零日 3/3，RCE 2/5，PoC 1/2，CISA KEV 16/20，提权/沙箱逃逸 1/2，中文漏洞 6/6，研究/根因 1/2；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 10:17（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 15 条；收获：账号组1 0/1，账号组2 0/0，账号组3 3/5，在野利用 5/5，0day/零日 3/4，RCE 1/1，PoC 1/1，CISA KEV 1/1，提权/沙箱逃逸 0/1，中文漏洞 1/3，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 11:12（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 9 条；收获：账号组1 0/0，账号组2 0/2，账号组3 1/2，在野利用 2/2，0day/零日 1/1，RCE 0/0，PoC 1/1，CISA KEV 2/2，提权/沙箱逃逸 1/1，中文漏洞 1/1，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 12:15（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 17 条；收获：账号组1 0/1，账号组2 0/2，账号组3 5/5，在野利用 1/1，0day/零日 1/1，RCE 1/1，PoC 0/1，CISA KEV 6/6，提权/沙箱逃逸 0/0，中文漏洞 2/2，研究/根因 1/1；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 13:14（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 13 条；收获：账号组1 0/0，账号组2 0/2，账号组3 0/1，在野利用 4/4，0day/零日 1/2，RCE 0/0，PoC 0/0，CISA KEV 4/4，提权/沙箱逃逸 0/0，中文漏洞 3/3，研究/根因 1/1；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 14:17（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 26 条；收获：账号组1 1/1，账号组2 0/3，账号组3 2/2，在野利用 8/8，0day/零日 2/3，RCE 1/1，PoC 2/2，CISA KEV 8/9，提权/沙箱逃逸 0/1，中文漏洞 0/0，研究/根因 2/3；evidence.py/KEV 候选 1；紧急情报：无。
+- 2027-01-01 15:16（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 9：Grok Bot's shared X access is temporarily rate-limited by outbound pacing, so this call returned no data and used no X read. This is not the user's X read limit），新增保留 4 条；收获：账号组1 3/4，账号组2 1/4，账号组3 0/0，在野利用 0/0，0day/零日 0/0，RCE 0/0，PoC 0/0，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 16:16（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 8：Grok Bot's shared X access is temporarily rate-limited by outbound pacing, so this call returned no data and used no X read. This is not the user's X read limit），新增保留 9 条；收获：账号组1 3/9，账号组2 1/9，账号组3 5/7，在野利用 0/0，0day/零日 0/0，RCE 0/0，PoC 0/0，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 17:13（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 43 条；收获：账号组1 0/9，账号组2 0/15，账号组3 3/10，在野利用 9/9，0day/零日 3/4，RCE 4/7，PoC 1/2，CISA KEV 13/16，提权/沙箱逃逸 2/2，中文漏洞 5/6，研究/根因 3/4；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 18:12（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 16 条；收获：账号组1 0/0，账号组2 1/1，账号组3 0/0，在野利用 2/4，0day/零日 0/1，RCE 1/1，PoC 1/2，CISA KEV 9/10，提权/沙箱逃逸 0/2，中文漏洞 0/1，研究/根因 2/3；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 19:18（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 10 条；收获：账号组1 0/1，账号组2 0/2，账号组3 2/2，在野利用 4/4，0day/零日 1/1，RCE 1/2，PoC 0/1，CISA KEV 1/2，提权/沙箱逃逸 0/0，中文漏洞 0/1，研究/根因 1/2；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 20:17（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 6：Grok Bot's shared X access is temporarily rate-limited by outbound pacing, so this call returned no data and used no X read. This is not the user's X read limit），新增保留 7 条；收获：账号组1 1/2，账号组2 0/0，账号组3 2/2，在野利用 4/5，0day/零日 0/0，RCE 0/0，PoC 0/0，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 21:23（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 10：Grok Bot's shared X access is temporarily rate-limited by outbound pacing, so this call returned no data and used no X read. This is not the user's X read limit），新增保留 0 条；收获：账号组1 0/3，账号组2 0/0，账号组3 0/0，在野利用 0/0，0day/零日 0/0，RCE 0/0，PoC 0/0，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 22:19（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 11：Grok Bot's shared X access is temporarily rate-limited by outbound pacing, so this call returned no data and used no X read. This is not the user's X read limit），新增保留 0 条；收获：账号组1 0/0，账号组2 0/0，账号组3 0/0，在野利用 0/0，0day/零日 0/0，RCE 0/0，PoC 0/0，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-01 23:24（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 6：Grok Bot's shared X access is temporarily rate-limited by outbound pacing, so this call returned no data and used no X read. This is not the user's X read limit），新增保留 29 条；收获：账号组1 1/10，账号组2 1/5，账号组3 8/13，在野利用 16/21，0day/零日 3/5，RCE 0/0，PoC 0/0，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-02 00:22（UTC+8）：小时轮（脚本）。11 次 X 调用（失败 4：Grok Bot's shared X access is temporarily rate-limited by outbound pacing, so this call returned no data and used no X read. This is not the user's X read limit），新增保留 21 条；收获：账号组1 1/12，账号组2 0/6，账号组3 3/18，在野利用 5/25，0day/零日 0/5，RCE 6/9，PoC 6/7，CISA KEV 0/0，提权/沙箱逃逸 0/0，中文漏洞 0/0，研究/根因 0/0；截断：在野利用；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-02 01:15（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 47 条；收获：账号组1 0/15，账号组2 0/8，账号组3 2/22，在野利用 3/18，0day/零日 0/7，RCE 4/13，PoC 0/7，CISA KEV 17/20，提权/沙箱逃逸 0/1，中文漏洞 10/12，研究/根因 11/12；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-02 02:17（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 26 条；收获：账号组1 7/8，账号组2 0/0，账号组3 5/6，在野利用 2/4，0day/零日 2/4，RCE 3/3，PoC 2/2，CISA KEV 3/7，提权/沙箱逃逸 0/0，中文漏洞 1/2，研究/根因 1/1；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-02 03:16（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 14 条；收获：账号组1 3/3，账号组2 0/0，账号组3 3/4，在野利用 4/4，0day/零日 2/3，RCE 1/1，PoC 0/0，CISA KEV 0/1，提权/沙箱逃逸 0/1，中文漏洞 0/0，研究/根因 1/1；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-02 04:14（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 17 条；收获：账号组1 0/0，账号组2 0/0，账号组3 11/12，在野利用 3/6，0day/零日 0/1，RCE 1/4，PoC 0/0，CISA KEV 0/2，提权/沙箱逃逸 1/1，中文漏洞 1/1，研究/根因 0/0；evidence.py/KEV 候选 0；紧急情报：无。
+- 2027-01-02 05:20（UTC+8）：小时轮（脚本）。11 次 X 调用，新增保留 11 条；收获：账号组1 1/1，账号组2 0/1，账号组3 2/3，在野利用 2/2，0day/零日 1/1，RCE 1/1，PoC 2/2，CISA KEV 1/1，提权/沙箱逃逸 0/0，中文漏洞 1/1，研究/根因 0/0；evidence.py/KEV 候选 1；紧急情报：无。
+- 2027-01-02 06:00（UTC+8）：日报轮。81 次 X 调用（资料 1 + 时间线 70 + ProjectZeroBugs 30 天补抓 1 + 搜索 8 + 候选核实 1），无失败；空时间线 20（上轮 20）；重新评分，前 5 为 CISACyber、0xor0ne、CCBalert、msftsecresponse、TheHackersNews，无新账号；kev_check、itw_check、evidence 均 OK；人工复核补发 CVE-2026-162163；日报 reports/daily/2027-01-02.md。
